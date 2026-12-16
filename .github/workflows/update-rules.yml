@@ -1,0 +1,45 @@
+name: Update Surge Rulesets
+
+on:
+  schedule:
+    # 每天 04:00 (UTC+8) 自动同步上游规则并去重构建
+    - cron: "0 20 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "custom/**"
+      - "sources.json"
+      - "scripts/build.py"
+      - ".github/workflows/update-rules.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and deduplicate rulesets
+        run: python3 scripts/build.py
+
+      - name: Commit updated rulesets
+        run: |
+          if [ -n "$(git status --porcelain dist/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist/
+            git commit -m "chore: update aggregated Surge rulesets"
+            git push
+          else
+            echo "No rule changes detected."
+          fi

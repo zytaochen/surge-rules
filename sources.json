@@ -1,0 +1,210 @@
+{
+  "outputs": [
+    {
+      "name": "TWMedia",
+      "description": "台湾流媒体（skk.moe stream_tw + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）",
+      "sources": [
+        { "path": "custom/tw_media_extra.list" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream_tw.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/stream_tw.conf" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bahamut.list" },
+        { "url": "https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/CATCHPLAY%2B.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/LineTV/LineTV.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/friDay/friDay.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKTV/KKTV.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKBOX/KKBOX.list" }
+      ]
+    },
+    {
+      "name": "HKMedia",
+      "description": "香港流媒体（skk.moe stream_hk + myTVSUPER + HBO / NowE / HKOpenTV / TVB）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream_hk.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/stream_hk.conf" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/mytvsuper.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOAsia/HBOAsia.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/NowE/NowE.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOHK/HBOHK.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HKOpenTV/HKOpenTV.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TVB/TVB.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/myTVSUPER/myTVSUPER.list" }
+      ]
+    },
+    {
+      "name": "YouTube",
+      "description": "YouTube 专用规则（QuixoticHeart 活跃上游 + 历史补漏）",
+      "sources": [
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/youtube.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list" }
+      ]
+    },
+    {
+      "name": "Google",
+      "description": "Google 全家桶 + Antigravity / .google / .goog / API / Public DNS",
+      "sources": [
+        { "path": "custom/google_extra.list" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/google.list", "strip_ip": true },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list", "strip_ip": true }
+      ]
+    },
+    {
+      "name": "ApplePCC",
+      "description": "Apple Intelligence PCC / OHTTP 中继 / 盲签名 / Siri / 相册云端消除与扩图",
+      "sources": [
+        { "path": "custom/apple_pcc.list" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf" }
+      ]
+    },
+    {
+      "name": "AppleDirect",
+      "description": "Apple CDN 与中国大陆本土服务（直连）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/domainset/apple_cdn.conf", "format": "domainset" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/apple_cn.conf" }
+      ]
+    },
+    {
+      "name": "AI",
+      "description": "第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/ai.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/ai.conf" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list" }
+      ]
+    },
+    {
+      "name": "Netflix",
+      "description": "Netflix 专用规则（QuixoticHeart 活跃上游 + 历史补漏）",
+      "sources": [
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/netflix.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Netflix/Netflix.list" }
+      ]
+    },
+    {
+      "name": "Disney",
+      "description": "Disney+ 专用规则（QuixoticHeart 活跃上游 + 历史补漏）",
+      "sources": [
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/disney.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list" }
+      ]
+    },
+    {
+      "name": "OverseasCNMedia",
+      "description": "港澳台及海外华语流媒体（skk.moe biliintl + BiliBiliIntl / iQIYIIntl / AsianMedia 剔除国内站）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYIIntl/iQIYIIntl.list" },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AsianMedia/AsianMedia.list",
+          "exclude_urls": [
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBili/BiliBili.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYI/iQIYI.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMedia/ChinaMedia.list"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UKMedia",
+      "description": "英国及欧洲流媒体（skk.moe stream_eu + UKMedia）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream_eu.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/stream_eu.conf" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/UKMedia/UKMedia.list" }
+      ]
+    },
+    {
+      "name": "USMedia",
+      "description": "美国流媒体与美国专用站点（skk.moe stream_us + USMedia + TopCashback US）",
+      "sources": [
+        { "path": "custom/us_extra.list" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream_us.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/stream_us.conf" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/USMedia/USMedia.list" }
+      ]
+    },
+    {
+      "name": "Games",
+      "description": "海外游戏平台（QuixoticHeart games + Epic / Sony / Steam / Nintendo）",
+      "sources": [
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/games.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Epic/Epic.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Sony/Sony.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Steam/Steam.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Nintendo/Nintendo.list" }
+      ]
+    },
+    {
+      "name": "ChinaMedia",
+      "description": "中国大陆视频与音乐媒体（QuixoticHeart bilibili + BiliBili / iQIYI / ChinaMedia，剔除海外版）",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bilibili.list",
+          "exclude_urls": [
+            "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYIIntl/iQIYIIntl.list"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBili/BiliBili.list",
+          "exclude_urls": [
+            "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYIIntl/iQIYIIntl.list"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYI/iQIYI.list",
+          "exclude_urls": [
+            "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYIIntl/iQIYIIntl.list"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMedia/ChinaMedia.list",
+          "exclude_urls": [
+            "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/iQIYIIntl/iQIYIIntl.list"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Direct",
+      "description": "国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）",
+      "sources": [
+        { "path": "custom/domestic_extra.list" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/socialmedia-cn.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/IPTVMainland/IPTVMainland.list" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/domestic.conf" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list" },
+        { "url": "https://ruleset.skk.moe/List/domainset/speedtest.conf", "format": "domainset" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/direct.conf" }
+      ]
+    },
+    {
+      "name": "Proxy",
+      "description": "海外常用服务与全量代理聚合（skk.moe global/stream/microsoft/telegram/apple_services + QuixoticHeart + 历史补漏）",
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/apple_services.conf" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/microsoft.conf" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/telegram.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/telegram.conf" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/stream.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/stream.conf" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/global.conf" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/paypal.list" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/crypto.list" },
+        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/gits.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/GlobalMedia/GlobalMedia_All_No_Resolve.list" },
+        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Proxy/Proxy_All_No_Resolve.list" }
+      ]
+    }
+  ]
+}

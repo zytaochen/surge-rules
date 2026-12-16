@@ -1,0 +1,69 @@
+# TWMedia - 台湾流媒体（skk.moe stream_tw + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）
+# Rules: 56 (deduplicated/pruned: 26)
+# Sources:
+#   - custom/tw_media_extra.list
+#   - https://ruleset.skk.moe/List/non_ip/stream_tw.conf
+#   - https://ruleset.skk.moe/List/ip/stream_tw.conf
+#   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bahamut.list
+#   - https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/CATCHPLAY%2B.list
+#   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/LineTV/LineTV.list
+#   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/friDay/friDay.list
+#   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKTV/KKTV.list
+#   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKBOX/KKBOX.list
+
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+DOMAIN-SUFFIX,4gtv.tv
+DOMAIN-SUFFIX,kktv.me
+DOMAIN-SUFFIX,kk.stream
+DOMAIN-SUFFIX,linetv.tw
+DOMAIN-SUFFIX,fanfox.net
+DOMAIN-SUFFIX,hboasia.com
+DOMAIN-SUFFIX,kktv.com.tw
+DOMAIN-SUFFIX,mangafox.me
+DOMAIN-SUFFIX,viblast.com
+DOMAIN,www.litv.tv
+DOMAIN-SUFFIX,hbogoasia.hk
+DOMAIN-SUFFIX,hbogoasia.id
+DOMAIN-SUFFIX,hbogoasia.ph
+DOMAIN-SUFFIX,hbogoasia.sg
+DOMAIN-SUFFIX,hbogoasia.tw
+DOMAIN,cdi.ofiii.com
+DOMAIN-SUFFIX,hbogoasia.com
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN,hbolb.onwardsmg.com
+DOMAIN,players.brightcove.net
+DOMAIN,manifest.prod.boltdns.net
+DOMAIN,hbounify-prod.evergent.com
+DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+USER-AGENT,com.kktv.ios.kktv*
+USER-AGENT,KKTV*
+USER-AGENT,LINE TV*
+USER-AGENT,Anime*
+PROCESS-NAME,com.linecorp.linetv
+DOMAIN-SUFFIX,bahamut.akamaized.net
+DOMAIN-SUFFIX,digicert.com
+DOMAIN-SUFFIX,gamer.com.tw
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,hinet.net
+USER-AGENT,CATCHPLAY*
+DOMAIN-SUFFIX,catchplay.com
+DOMAIN,asiaplay-origin.s3.amazonaws.com
+DOMAIN,tra-ww000-cp.akamaized.net
+DOMAIN,ols-ww000-cp.akamaized.net
+DOMAIN,ols-ww100-cp.akamaized.net
+DOMAIN,dkfhw9rzsr80z.cloudfront.net
+DOMAIN,d17lx9ucc6k9fc.cloudfront.net
+DOMAIN,d3pgb93pk7bvxj.cloudfront.net
+DOMAIN,d3vm9lcxb6xcm4.cloudfront.net
+DOMAIN-SUFFIX,chocotv.com.tw
+DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net
+DOMAIN-SUFFIX,line-cdn.net
+DOMAIN-SUFFIX,line-scdn.net
+USER-AGENT,LINE%20TV*
+DOMAIN-SUFFIX,fetnet.net
+DOMAIN-SUFFIX,friday.tw
+DOMAIN-SUFFIX,kfs.io
+DOMAIN-SUFFIX,kkbox-prime.com
+DOMAIN-SUFFIX,kkbox.com
+DOMAIN-SUFFIX,kkbox.com.tw
+DOMAIN-SUFFIX,kktix.com

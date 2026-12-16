@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Aggregate and deduplicate Surge rulesets defined in sources.json into dist/*.list."""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST_PATH = ROOT / "sources.json"
+DIST_DIR = ROOT / "dist"
+
+SUPPORTED_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD",
+    "DOMAIN-WILDCARD",
+    "IP-CIDR",
+    "IP-CIDR6",
+    "IP-ASN",
+    "USER-AGENT",
+    "URL-REGEX",
+    "PROCESS-NAME",
+    "DEST-PORT",
+    "SRC-IP",
+    "PROTOCOL",
+    "AND",
+    "OR",
+    "NOT",
+}
+
+LOWERCASE_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD",
+    "DOMAIN-WILDCARD",
+    "IP-CIDR",
+    "IP-CIDR6",
+    "IP-ASN",
+    "SRC-IP",
+    "DEST-PORT",
+    "PROTOCOL",
+}
+
+IP_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
+
+USER_AGENT = "surge-rules-builder/1.0 (+https://github.com)"
+
+
+def fetch_url(url: str, cache: dict[str, str], retries: int = 3) -> str:
+    if url in cache:
+        return cache[url]
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                status = getattr(resp, "status", 200)
+                if status != 200:
+                    raise RuntimeError(f"HTTP {status}")
+                text = resp.read().decode("utf-8-sig")
+                if not text.strip():
+                    raise RuntimeError("Empty response body")
+                cache[url] = text
+                return text
+        except Exception as err:  # noqa: BLE001
+            last_err = err
+            if attempt < retries:
+                time.sleep(attempt * 2)
+    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
+
+
+def normalize_rule(raw_line: str, fmt: str) -> str | None:
+    line = raw_line.strip()
+    if not line or line.startswith(("#", "//", ";")):
+        return None
+    # Strip inline comments if present outside URL-REGEX
+    if fmt == "domainset":
+        token = line.split()[0].strip().lower()
+        if not token or token.startswith(("#", "//", ";")):
+            return None
+        if token.startswith("."):
+            domain = token.lstrip(".")
+            return f"DOMAIN-SUFFIX,{domain}" if domain else None
+        return f"DOMAIN,{token}"
+
+    # Logical rules (AND/OR/NOT) are kept verbatim after trimming
+    head = line.split(",", 1)[0].strip().upper()
+    if head in {"AND", "OR", "NOT"}:
+        return line
+
+    if head not in SUPPORTED_TYPES:
+        return None
+
+    parts = [p.strip() for p in line.split(",")]
+    if len(parts) < 2 or not parts[1]:
+        return None
+
+    rule_type = head
+    value = parts[1].lower() if rule_type in LOWERCASE_TYPES else parts[1]
+
+    if rule_type in IP_TYPES:
+        return f"{rule_type},{value},no-resolve"
+    return f"{rule_type},{value}"
+
+
+def parse_rules(text: str, fmt: str = "ruleset") -> list[str]:
+    result: list[str] = []
+    for line in text.splitlines():
+        normalized = normalize_rule(line, fmt)
+        if normalized:
+            result.append(normalized)
+    return result
+
+
+def is_subsumed_by_suffix(domain: str, suffixes: set[str], allow_self: bool) -> bool:
+    if allow_self and domain in suffixes:
+        return True
+    idx = domain.find(".")
+    while idx != -1:
+        parent = domain[idx + 1 :]
+        if parent in suffixes:
+            return True
+        idx = domain.find(".", idx + 1)
+    return False
+
+
+def deduplicate_and_prune(rules: list[str]) -> tuple[list[str], int]:
+    # Step 1: exact dedup preserving order
+    unique: list[str] = []
+    seen: set[str] = set()
+    for r in rules:
+        if r not in seen:
+            seen.add(r)
+            unique.append(r)
+
+    # Step 2: prune redundant DOMAIN / DOMAIN-SUFFIX covered by a broader DOMAIN-SUFFIX in the same list
+    suffixes = {
+        r.split(",", 1)[1]
+        for r in unique
+        if r.startswith("DOMAIN-SUFFIX,")
+    }
+    pruned: list[str] = []
+    for r in unique:
+        if r.startswith("DOMAIN,"):
+            domain = r.split(",", 1)[1]
+            if is_subsumed_by_suffix(domain, suffixes, allow_self=True):
+                continue
+        elif r.startswith("DOMAIN-SUFFIX,"):
+            domain = r.split(",", 1)[1]
+            if is_subsumed_by_suffix(domain, suffixes, allow_self=False):
+                continue
+        pruned.append(r)
+
+    removed = len(rules) - len(pruned)
+    return pruned, removed
+
+
+def load_source(spec: dict, cache: dict[str, str]) -> list[str]:
+    fmt = spec.get("format", "ruleset")
+    if "path" in spec:
+        file_path = ROOT / spec["path"]
+        text = file_path.read_text(encoding="utf-8-sig")
+    elif "url" in spec:
+        text = fetch_url(spec["url"], cache)
+    else:
+        raise ValueError(f"Invalid source spec: {spec}")
+
+    rules = parse_rules(text, fmt=fmt)
+    if spec.get("strip_ip"):
+        rules = [r for r in rules if r.split(",", 1)[0] not in IP_TYPES]
+    if not rules:
+        label = spec.get("path") or spec.get("url")
+        raise RuntimeError(f"Source produced 0 valid rules: {label}")
+
+    exclude_urls = spec.get("exclude_urls") or []
+    if exclude_urls:
+        excluded_rules: set[str] = set()
+        excluded_suffixes: set[str] = set()
+        for ex_url in exclude_urls:
+            ex_rules = parse_rules(fetch_url(ex_url, cache), fmt="ruleset")
+            for er in ex_rules:
+                excluded_rules.add(er)
+                if er.startswith("DOMAIN-SUFFIX,"):
+                    excluded_suffixes.add(er.split(",", 1)[1])
+
+        filtered: list[str] = []
+        for r in rules:
+            if r in excluded_rules:
+                continue
+            if r.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")):
+                d = r.split(",", 1)[1]
+                if is_subsumed_by_suffix(d, excluded_suffixes, allow_self=True):
+                    continue
+            filtered.append(r)
+        rules = filtered
+
+    return rules
+
+
+def prefetch_all_urls(outputs: list[dict]) -> dict[str, str]:
+    urls: list[str] = []
+    seen: set[str] = set()
+    for item in outputs:
+        for src in item["sources"]:
+            for u in [src.get("url"), *(src.get("exclude_urls") or [])]:
+                if u and u not in seen:
+                    seen.add(u)
+                    urls.append(u)
+
+    cache: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        future_map = {pool.submit(fetch_url, u, {}): u for u in urls}
+        for fut in as_completed(future_map):
+            u = future_map[fut]
+            cache[u] = fut.result()
+    return cache
+
+
+def main() -> int:
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    outputs = manifest.get("outputs", [])
+    if not outputs:
+        print("No outputs configured in sources.json", file=sys.stderr)
+        return 1
+
+    cache = prefetch_all_urls(outputs)
+    staged: dict[Path, str] = {}
+    summary: list[tuple[str, int, int]] = []
+
+    for item in outputs:
+        name = item["name"]
+        desc = item.get("description", "")
+        raw_rules: list[str] = []
+        source_labels: list[str] = []
+        for src in item["sources"]:
+            source_labels.append(src.get("path") or src.get("url"))
+            raw_rules.extend(load_source(src, cache))
+
+        final_rules, removed = deduplicate_and_prune(raw_rules)
+        if not final_rules:
+            raise RuntimeError(f"Output {name} ended up empty")
+
+        header_lines = [
+            f"# {name} - {desc}",
+            f"# Rules: {len(final_rules)} (deduplicated/pruned: {removed})",
+            "# Sources:",
+            *[f"#   - {s}" for s in source_labels],
+            "",
+        ]
+        content = "\n".join(header_lines + final_rules) + "\n"
+        staged[DIST_DIR / f"{name}.list"] = content
+        summary.append((name, len(final_rules), removed))
+
+    # Only write to dist/ once ALL upstream fetches and validations succeed
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    expected_files = set(staged.keys())
+    for old_file in DIST_DIR.glob("*.list"):
+        if old_file not in expected_files:
+            old_file.unlink()
+
+    for path, content in staged.items():
+        path.write_text(content, encoding="utf-8")
+
+    total_rules = sum(c for _, c, _ in summary)
+    total_removed = sum(r for _, _, r in summary)
+    print(f"Built {len(summary)} rulesets ({total_rules} total rules, {total_removed} duplicates/redundant pruned):")
+    for name, count, removed in summary:
+        print(f"  - {name}.list: {count} rules (-{removed})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

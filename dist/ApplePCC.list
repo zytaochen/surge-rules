@@ -1,0 +1,27 @@
+# ApplePCC - Apple Intelligence PCC / OHTTP 中继 / 盲签名 / Siri / 相册云端消除与扩图
+# Rules: 21 (deduplicated/pruned: 5)
+# Sources:
+#   - custom/apple_pcc.list
+#   - https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf
+
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,gdmf.apple.com
+DOMAIN,gdmf-ados.apple.com
+DOMAIN-SUFFIX,unlinkability.apple.com
+DOMAIN-SUFFIX,humb.apple.com
+DOMAIN-SUFFIX,petropluvialis.apple.com
+DOMAIN-SUFFIX,issuer.apple.com
+DOMAIN-SUFFIX,ropes.apple.com
+DOMAIN-SUFFIX,app.apple.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-WILDCARD,*ohttp*.cloudflare.com
+DOMAIN-SUFFIX,fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
+DOMAIN-SUFFIX,cp4.cloudflare.com
+DOMAIN-WILDCARD,*mask*.icloud.com
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-SUFFIX,gateway.icloud.com
+DOMAIN-WILDCARD,*siri*.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
