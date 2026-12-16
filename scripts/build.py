@@ -179,9 +179,16 @@ def load_source(spec: dict, cache: dict[str, str]) -> list[str]:
         raise RuntimeError(f"Source produced 0 valid rules: {label}")
 
     exclude_urls = spec.get("exclude_urls") or []
-    if exclude_urls:
+    exclude_rules_raw = spec.get("exclude_rules") or []
+    if exclude_urls or exclude_rules_raw:
         excluded_rules: set[str] = set()
         excluded_suffixes: set[str] = set()
+        for er_raw in exclude_rules_raw:
+            er = normalize_rule(er_raw, fmt="ruleset")
+            if er:
+                excluded_rules.add(er)
+                if er.startswith("DOMAIN-SUFFIX,"):
+                    excluded_suffixes.add(er.split(",", 1)[1])
         for ex_url in exclude_urls:
             ex_rules = parse_rules(fetch_url(ex_url, cache), fmt="ruleset")
             for er in ex_rules:

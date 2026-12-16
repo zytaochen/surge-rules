@@ -1,5 +1,5 @@
 # Google - Google 全家桶 + Antigravity / .google / .goog / API / Public DNS
-# Rules: 900 (deduplicated/pruned: 700)
+# Rules: 900 (deduplicated/pruned: 702)
 # Sources:
 #   - custom/google_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/google.list
@@ -10,6 +10,8 @@ DOMAIN-SUFFIX,goog
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleusercontent.com
 DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
 IP-CIDR,8.8.8.8/32,no-resolve
 IP-CIDR,8.8.4.4/32,no-resolve
 IP-CIDR6,2001:4860:4860::8888/128,no-resolve
@@ -546,9 +548,7 @@ DOMAIN-SUFFIX,guge
 DOMAIN-SUFFIX,gv.com
 DOMAIN-SUFFIX,gvt0.com
 DOMAIN-SUFFIX,gvt1-cn.com
-DOMAIN-SUFFIX,gvt1.com
 DOMAIN-SUFFIX,gvt2-cn.com
-DOMAIN-SUFFIX,gvt2.com
 DOMAIN-SUFFIX,gvt3.com
 DOMAIN-SUFFIX,gvt5.com
 DOMAIN-SUFFIX,gvt6.com

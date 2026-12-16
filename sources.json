@@ -2,12 +2,37 @@
   "outputs": [
     {
       "name": "TWMedia",
-      "description": "台湾流媒体（skk.moe stream_tw + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）",
+      "description": "台湾流媒体 + HBO Max（skk.moe stream_tw + HBO Max + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）",
       "sources": [
         { "path": "custom/tw_media_extra.list" },
         { "url": "https://ruleset.skk.moe/List/non_ip/stream_tw.conf" },
         { "url": "https://ruleset.skk.moe/List/ip/stream_tw.conf" },
-        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bahamut.list" },
+        {
+          "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/hbo.list",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,execute-api.ap-southeast-1.amazonaws.com",
+            "DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com",
+            "DOMAIN-SUFFIX,now-ashare.com",
+            "DOMAIN-SUFFIX,now-tv.com",
+            "DOMAIN-SUFFIX,now.com",
+            "DOMAIN-SUFFIX,now.com.hk",
+            "DOMAIN-SUFFIX,nowe.com",
+            "DOMAIN-SUFFIX,nowe.hk"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOAsia/HBOAsia.list",
+          "exclude_rules": [
+            "DOMAIN,s3-ap-southeast-1.amazonaws.com"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bahamut.list",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,gvt1.com",
+            "DOMAIN-SUFFIX,digicert.com"
+          ]
+        },
         { "url": "https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/CATCHPLAY%2B.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/LineTV/LineTV.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/friDay/friDay.list" },
@@ -17,14 +42,37 @@
     },
     {
       "name": "HKMedia",
-      "description": "香港流媒体（skk.moe stream_hk + myTVSUPER + HBO / NowE / HKOpenTV / TVB）",
+      "description": "香港流媒体（skk.moe stream_hk 剔除 BiliBiliIntl 与 HBO + myTVSUPER / NowE / HKOpenTV / TVB）",
       "sources": [
-        { "url": "https://ruleset.skk.moe/List/non_ip/stream_hk.conf" },
+        {
+          "url": "https://ruleset.skk.moe/List/non_ip/stream_hk.conf",
+          "exclude_urls": [
+            "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list"
+          ],
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,biliintl.com",
+            "DOMAIN,apm-misaka.biliapi.net",
+            "DOMAIN,upos-bstar-mirrorakam.akamaized.net",
+            "DOMAIN,upos-bstar1-mirrorakam.akamaized.net",
+            "DOMAIN-SUFFIX,hboasia.com",
+            "DOMAIN-SUFFIX,hbogoasia.com",
+            "DOMAIN-SUFFIX,hbogoasia.hk",
+            "DOMAIN-SUFFIX,hbogoasia.id",
+            "DOMAIN-SUFFIX,hbogoasia.ph",
+            "DOMAIN-SUFFIX,hbogoasia.sg",
+            "DOMAIN-SUFFIX,hbogoasia.tw",
+            "DOMAIN,hbolb.onwardsmg.com",
+            "DOMAIN,hbounify-prod.evergent.com",
+            "DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com",
+            "DOMAIN-SUFFIX,max.com",
+            "DOMAIN-SUFFIX,hbomax.com",
+            "DOMAIN-SUFFIX,discomax.com"
+          ]
+        },
         { "url": "https://ruleset.skk.moe/List/ip/stream_hk.conf" },
         { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/mytvsuper.list" },
-        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOAsia/HBOAsia.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/NowE/NowE.list" },
-        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOHK/HBOHK.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HKOpenTV/HKOpenTV.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TVB/TVB.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/myTVSUPER/myTVSUPER.list" }

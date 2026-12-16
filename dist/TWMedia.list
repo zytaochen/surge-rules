@@ -1,9 +1,11 @@
-# TWMedia - 台湾流媒体（skk.moe stream_tw + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）
-# Rules: 56 (deduplicated/pruned: 26)
+# TWMedia - 台湾流媒体 + HBO Max（skk.moe stream_tw + HBO Max + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）
+# Rules: 127 (deduplicated/pruned: 63)
 # Sources:
 #   - custom/tw_media_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/stream_tw.conf
 #   - https://ruleset.skk.moe/List/ip/stream_tw.conf
+#   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/hbo.list
+#   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBOAsia/HBOAsia.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/bahamut.list
 #   - https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/CATCHPLAY%2B.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/LineTV/LineTV.list
@@ -11,13 +13,21 @@
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKTV/KKTV.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/KKBOX/KKBOX.list
 
+DOMAIN-SUFFIX,max.com
+DOMAIN-SUFFIX,hbomax.com
+DOMAIN-SUFFIX,hbomaxcdn.com
+DOMAIN-SUFFIX,discomax.com
+DOMAIN-SUFFIX,warnermediacdn.com
+DOMAIN-SUFFIX,hbo.com
+DOMAIN-SUFFIX,hboasia.com
+DOMAIN-SUFFIX,hbogoasia.com
+DOMAIN-SUFFIX,hbogoasia.tw
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,4gtv.tv
 DOMAIN-SUFFIX,kktv.me
 DOMAIN-SUFFIX,kk.stream
 DOMAIN-SUFFIX,linetv.tw
 DOMAIN-SUFFIX,fanfox.net
-DOMAIN-SUFFIX,hboasia.com
 DOMAIN-SUFFIX,kktv.com.tw
 DOMAIN-SUFFIX,mangafox.me
 DOMAIN-SUFFIX,viblast.com
@@ -26,24 +36,87 @@ DOMAIN-SUFFIX,hbogoasia.hk
 DOMAIN-SUFFIX,hbogoasia.id
 DOMAIN-SUFFIX,hbogoasia.ph
 DOMAIN-SUFFIX,hbogoasia.sg
-DOMAIN-SUFFIX,hbogoasia.tw
 DOMAIN,cdi.ofiii.com
-DOMAIN-SUFFIX,hbogoasia.com
 DOMAIN-SUFFIX,bahamut.com.tw
-DOMAIN,hbolb.onwardsmg.com
-DOMAIN,players.brightcove.net
-DOMAIN,manifest.prod.boltdns.net
-DOMAIN,hbounify-prod.evergent.com
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 USER-AGENT,com.kktv.ios.kktv*
 USER-AGENT,KKTV*
 USER-AGENT,LINE TV*
 USER-AGENT,Anime*
 PROCESS-NAME,com.linecorp.linetv
+DOMAIN-SUFFIX,bcbolthboa-a.akamaihd.net
+DOMAIN-SUFFIX,beforeigners.com
+DOMAIN-SUFFIX,brightline.tv
+DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net
+DOMAIN-SUFFIX,cinemax.com
+DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net
+DOMAIN-SUFFIX,elpionero.es
+DOMAIN-SUFFIX,forthethrone.com
+DOMAIN-SUFFIX,h264.io
+DOMAIN-SUFFIX,hbo
+DOMAIN-SUFFIX,hbo-europe.com
+DOMAIN-SUFFIX,hbo.ba
+DOMAIN-SUFFIX,hbo.bg
+DOMAIN-SUFFIX,hbo.com.c.footprint.net
+DOMAIN-SUFFIX,hbo.com.edgesuite.net
+DOMAIN-SUFFIX,hbo.cz
+DOMAIN-SUFFIX,hbo.eu
+DOMAIN-SUFFIX,hbo.hr
+DOMAIN-SUFFIX,hbo.hu
+DOMAIN-SUFFIX,hbo.map.fastly.net
+DOMAIN-SUFFIX,hbo.me
+DOMAIN-SUFFIX,hbo.mk
+DOMAIN-SUFFIX,hbo.pl
+DOMAIN-SUFFIX,hbo.ro
+DOMAIN-SUFFIX,hbo.rs
+DOMAIN-SUFFIX,hbo.sk
+DOMAIN-SUFFIX,hboaccess.com
+DOMAIN-SUFFIX,hboarchives.com
+DOMAIN-SUFFIX,hboasia1-i.akamaihd.net
+DOMAIN-SUFFIX,hboasia2-i.akamaihd.net
+DOMAIN-SUFFIX,hboasia3-i.akamaihd.net
+DOMAIN-SUFFIX,hboasia4-i.akamaihd.net
+DOMAIN-SUFFIX,hboasia5-i.akamaihd.net
+DOMAIN-SUFFIX,hboasialive.akamaized.net
+DOMAIN-SUFFIX,hboenterprises.com
+DOMAIN-SUFFIX,hboespana.com
+DOMAIN-SUFFIX,hbogeo.cust.footprint.net
+DOMAIN-SUFFIX,hbogo.co.th
+DOMAIN-SUFFIX,hbogo.com
+DOMAIN-SUFFIX,hbogo.cz
+DOMAIN-SUFFIX,hbogo.eu
+DOMAIN-SUFFIX,hbogo.hu
+DOMAIN-SUFFIX,hbogo.sk
+DOMAIN-SUFFIX,hbogoasia.my
+DOMAIN-SUFFIX,hbogoprod-vod.akamaized.net
+DOMAIN-SUFFIX,hboinflight.com
+DOMAIN-SUFFIX,hbolacontent.net
+DOMAIN-SUFFIX,hbolaunchpad.com
+DOMAIN-SUFFIX,hbolb.onwardsmg.com
+DOMAIN-SUFFIX,hbomailman.com
+DOMAIN-SUFFIX,hbomax.eu
+DOMAIN-SUFFIX,hbomaxdash.s.llnwi.net
+DOMAIN-SUFFIX,hbomediarelations.com
+DOMAIN-SUFFIX,hbonordic.com
+DOMAIN-SUFFIX,hbonordic.tv
+DOMAIN-SUFFIX,hbonow.com
+DOMAIN-SUFFIX,hboportugal.com
+DOMAIN-SUFFIX,hboprod.com
+DOMAIN-SUFFIX,hbospain.com
+DOMAIN-SUFFIX,hbotvsales.com
+DOMAIN-SUFFIX,hbounify-prod.evergent.com
+DOMAIN-SUFFIX,homebox.com
+DOMAIN-SUFFIX,homeboxoffice.com
+DOMAIN-SUFFIX,manifest.prod.boltdns.net
+DOMAIN-SUFFIX,maxgo.com
+DOMAIN-SUFFIX,players.brightcove.net
+DOMAIN-SUFFIX,redbyhbo.com
+DOMAIN-SUFFIX,youboranqs01.com
+PROCESS-NAME,com.hbo.hbonow
+DOMAIN-KEYWORD,.hbogoasia.
+USER-AGENT,HBO%20GO%20PROD*
 DOMAIN-SUFFIX,bahamut.akamaized.net
-DOMAIN-SUFFIX,digicert.com
 DOMAIN-SUFFIX,gamer.com.tw
-DOMAIN-SUFFIX,gvt1.com
 DOMAIN-SUFFIX,hinet.net
 USER-AGENT,CATCHPLAY*
 DOMAIN-SUFFIX,catchplay.com

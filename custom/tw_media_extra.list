@@ -1,2 +1,11 @@
-# 台湾流媒体补充
+# 台湾流媒体与 HBO Max（原 HBO GO 亚洲区）补充
 DOMAIN,drama-kktv.cdn.hinet.net
+DOMAIN-SUFFIX,max.com
+DOMAIN-SUFFIX,hbomax.com
+DOMAIN-SUFFIX,hbomaxcdn.com
+DOMAIN-SUFFIX,discomax.com
+DOMAIN-SUFFIX,warnermediacdn.com
+DOMAIN-SUFFIX,hbo.com
+DOMAIN-SUFFIX,hboasia.com
+DOMAIN-SUFFIX,hbogoasia.com
+DOMAIN-SUFFIX,hbogoasia.tw
