@@ -80,10 +80,27 @@
     },
     {
       "name": "YouTube",
-      "description": "YouTube 专用规则（QuixoticHeart 活跃上游 + 历史补漏）",
+      "description": "YouTube 专用规则（QuixoticHeart 活跃上游 + 历史补漏，剔除 Google 通用 gvt1/gvt2/ggpht）",
       "sources": [
-        { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/youtube.list" },
-        { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list" }
+        { "path": "custom/youtube_extra.list" },
+        {
+          "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/youtube.list",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,gvt1.com",
+            "DOMAIN-SUFFIX,gvt2.com",
+            "DOMAIN-SUFFIX,ggpht.com",
+            "DOMAIN-SUFFIX,ggpht.cn"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,gvt1.com",
+            "DOMAIN-SUFFIX,gvt2.com",
+            "DOMAIN-SUFFIX,ggpht.com",
+            "DOMAIN-SUFFIX,ggpht.cn"
+          ]
+        }
       ]
     },
     {

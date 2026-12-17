@@ -1,2 +1,4 @@
-# Apple 静态资源与本地 AI 模型下载 CDN（强制直连国内满速，防掉入 Proxy 限速/耗流量）
+# Apple 静态资源、本地 AI 模型下载 CDN 与系统 NTP 对时（强制直连国内满速，防掉入 Proxy）
 DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,time.apple.com
+DOMAIN-SUFFIX,time.asia.apple.com

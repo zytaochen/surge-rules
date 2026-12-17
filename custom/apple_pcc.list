@@ -11,7 +11,7 @@ DOMAIN-SUFFIX,app.apple.com
 DOMAIN-SUFFIX,apple-relay.apple.com
 DOMAIN-SUFFIX,apple-relay.cloudflare.com
 DOMAIN-WILDCARD,*ohttp*.cloudflare.com
-DOMAIN-SUFFIX,fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple-relay.akamaized.net
 DOMAIN-SUFFIX,cp4.cloudflare.com
 DOMAIN-WILDCARD,*mask*.icloud.com

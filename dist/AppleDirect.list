@@ -1,11 +1,13 @@
 # AppleDirect - Apple CDN 与中国大陆本土服务（直连）
-# Rules: 155 (deduplicated/pruned: 12)
+# Rules: 157 (deduplicated/pruned: 12)
 # Sources:
 #   - custom/apple_direct_extra.list
 #   - https://ruleset.skk.moe/List/domainset/apple_cdn.conf
 #   - https://ruleset.skk.moe/List/non_ip/apple_cn.conf
 
 DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,time.apple.com
+DOMAIN-SUFFIX,time.asia.apple.com
 DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,cds.apple.com
 DOMAIN-SUFFIX,cl1.apple.com

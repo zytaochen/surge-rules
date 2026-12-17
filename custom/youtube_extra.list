@@ -1,0 +1,3 @@
+# YouTube 头像与缩略图专用子域（其余 ggpht.com 与 gvt1/gvt2 交由 Google 专线处理）
+DOMAIN,yt3.ggpht.com
+DOMAIN,yt4.ggpht.com
