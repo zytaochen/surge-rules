@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7092 (deduplicated/pruned: 287)
+# Rules: 7093 (deduplicated/pruned: 287)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -4679,6 +4679,7 @@ DOMAIN,speedtest.micron21.com
 DOMAIN-SUFFIX,speedtest.mire.sfr.net
 DOMAIN,speedtest.mismenet.net
 DOMAIN,speedtest.mixam.com.br
+DOMAIN,speedtest.moklav.co.jp
 DOMAIN,speedtest.net360.cloud
 DOMAIN,speedtest.netflash.net
 DOMAIN,speedtest.netzwerge.de
