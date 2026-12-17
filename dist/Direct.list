@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7087 (deduplicated/pruned: 277)
+# Rules: 7090 (deduplicated/pruned: 277)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -4052,6 +4052,7 @@ DOMAIN,ookla.nw8.as6453.net
 DOMAIN,ookla.opticaltel.com
 DOMAIN,ookla.pvu.as6453.net
 DOMAIN,ookla.pye.as6453.net
+DOMAIN,ookla.scaleblade.com
 DOMAIN,ookla.slimnet.com.br
 DOMAIN,ookla.snt.utwente.nl
 DOMAIN,ookla.svw.as6453.net
@@ -5403,6 +5404,7 @@ DOMAIN,speedtest.rajeshcable.com
 DOMAIN,speedtest.respawnhost.com
 DOMAIN,speedtest.rtm.t-mobile.nl
 DOMAIN,speedtest.samparkinfo.com
+DOMAIN,speedtest.securing365.com
 DOMAIN,speedtest.sesfiber.com.br
 DOMAIN,speedtest.sg.aixxycode.id
 DOMAIN,speedtest.sinetonline.net
@@ -5767,6 +5769,7 @@ DOMAIN,sp1.boomerangtelecom.com.br
 DOMAIN,spdtest.omegatelecom.net.br
 DOMAIN,speed.kansas.smishcraft.com
 DOMAIN,speed.lax-1.serverforge.org
+DOMAIN,speednetbc.brsserver.com.br
 DOMAIN,speedtest-asiago.wifiweb.it
 DOMAIN,speedtest-bne0.encoo.com.au
 DOMAIN,speedtest-ist1.netlojik.com
