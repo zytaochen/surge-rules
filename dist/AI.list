@@ -1,11 +1,10 @@
 # AI - 第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）
-# Rules: 1135 (deduplicated/pruned: 61)
+# Rules: 1137 (deduplicated/pruned: 59)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf
 #   - https://ruleset.skk.moe/List/ip/ai.conf
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,ai.com
@@ -48,8 +47,8 @@ DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
-DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
+DOMAIN-KEYWORD,openai
 URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 IP-CIDR,4.150.28.152/32,no-resolve
 IP-CIDR,4.150.48.254/32,no-resolve
@@ -905,6 +904,7 @@ IP-CIDR,191.235.98.189/32,no-resolve
 IP-CIDR,191.235.237.21/32,no-resolve
 IP-CIDR,191.239.243.128/32,no-resolve
 IP-ASN,399358,no-resolve
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,alkalicore-pa.clients.google.com
@@ -1097,6 +1097,7 @@ DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+DOMAIN-SUFFIX,openaifoundation.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,openrouter.ai
@@ -1117,6 +1118,7 @@ DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,syntx.ai
+DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,talkai.info
 DOMAIN-SUFFIX,tapnow.ai
 DOMAIN-SUFFIX,themeforest.net

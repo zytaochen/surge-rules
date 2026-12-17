@@ -1,5 +1,5 @@
 # HKMedia - 香港流媒体（skk.moe stream_hk 剔除 BiliBiliIntl 与 HBO + myTVSUPER / NowE / HKOpenTV / TVB）
-# Rules: 44 (deduplicated/pruned: 18)
+# Rules: 43 (deduplicated/pruned: 12)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/stream_hk.conf
 #   - https://ruleset.skk.moe/List/ip/stream_hk.conf
@@ -9,7 +9,6 @@
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TVB/TVB.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/myTVSUPER/myTVSUPER.list
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,viu.tv
 DOMAIN-SUFFIX,tvb.com
 DOMAIN-SUFFIX,viu.com
@@ -26,10 +25,10 @@ DOMAIN-KEYWORD,nowtv100
 DOMAIN-KEYWORD,rthklive
 USER-AGENT,Viu*
 USER-AGENT,mytv*
+PROCESS-NAME,com.hktve.viutv
 PROCESS-NAME,com.viu.pad
 PROCESS-NAME,com.viu.phone
 PROCESS-NAME,com.vuclip.viu
-PROCESS-NAME,com.hktve.viutv
 DOMAIN-SUFFIX,nowestatic.com
 DOMAIN-SUFFIX,fantv.hk
 DOMAIN-SUFFIX,hkopentv.com

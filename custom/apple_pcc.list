@@ -19,3 +19,4 @@ DOMAIN-WILDCARD,*mask*.apple-dns.net
 DOMAIN-SUFFIX,gateway.icloud.com
 DOMAIN-WILDCARD,*siri*.apple.com
 DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com

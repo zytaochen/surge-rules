@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7093 (deduplicated/pruned: 287)
+# Rules: 7087 (deduplicated/pruned: 277)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -16,7 +16,6 @@ DOMAIN-SUFFIX,ecombdstatic.com
 DOMAIN-SUFFIX,ecombdimg.com
 DOMAIN-SUFFIX,qishui.com
 DOMAIN-SUFFIX,topcashback.cn
-DOMAIN-SUFFIX,amemv.com
 DOMAIN-SUFFIX,bdxiguavod.com
 DOMAIN-SUFFIX,bytecdn.cn
 DOMAIN-SUFFIX,bytecdntp.com
@@ -57,12 +56,8 @@ DOMAIN-SUFFIX,idouyinstatic.com
 DOMAIN-SUFFIX,idouyinvod.com
 DOMAIN-SUFFIX,iesdouyin.com
 DOMAIN-SUFFIX,iesdouyin.net
-DOMAIN-SUFFIX,ixigua.com
-DOMAIN-SUFFIX,ixiguavideo.com
 DOMAIN-SUFFIX,ndcpp.com
 DOMAIN-SUFFIX,pstatp.com
-DOMAIN-SUFFIX,snssdk.com
-DOMAIN-SUFFIX,toutiao.com
 DOMAIN-SUFFIX,zijiecdn.com
 DOMAIN-SUFFIX,zijiecdn.net
 DOMAIN-SUFFIX,zjcdn.com
@@ -76,7 +71,6 @@ DOMAIN-SUFFIX,diandianlife.top
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,douban.fm
 DOMAIN-SUFFIX,doubanio.com
-DOMAIN-SUFFIX,fengkongcloud.com
 DOMAIN-SUFFIX,krcom.cn
 DOMAIN-SUFFIX,laiyagushi.com
 DOMAIN-SUFFIX,nga.cn
@@ -118,12 +112,6 @@ DOMAIN-SUFFIX,xiaohongshu.com
 DOMAIN-SUFFIX,xn--9krt00a
 DOMAIN-SUFFIX,zhihu.com
 DOMAIN-SUFFIX,zhimg.com
-DOMAIN-KEYWORD,weibo
-IP-CIDR,103.41.167.226/32,no-resolve
-IP-CIDR,103.41.167.234/31,no-resolve
-IP-CIDR,103.41.167.236/32,no-resolve
-IP-CIDR,118.89.204.198/32,no-resolve
-IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,no-resolve
 DOMAIN,1-fss24-s0.streamhoster.com
 DOMAIN,1.cache.applinzi.com
 DOMAIN,14033.live.streamtheworld.com
@@ -2303,7 +2291,6 @@ IP-CIDR,61.162.225.122/32,no-resolve
 IP-CIDR,61.178.129.74/32,no-resolve
 IP-CIDR,61.216.177.73/32,no-resolve
 IP-CIDR,61.244.22.4/32,no-resolve
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,sdx.microsoft.com
 DOMAIN,res.cdn.office.net
 DOMAIN,res-1.cdn.office.net
@@ -2545,6 +2532,7 @@ DOMAIN-SUFFIX,95516.com
 DOMAIN-SUFFIX,95588.com
 DOMAIN-SUFFIX,aicdn.com
 DOMAIN-SUFFIX,alipay.cn
+DOMAIN-SUFFIX,amemv.com
 DOMAIN-SUFFIX,awtmt.com
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,baike.com
@@ -2718,6 +2706,7 @@ DOMAIN,i.dell.com
 DOMAIN-SUFFIX,ipanda.com
 DOMAIN-SUFFIX,ipanda.net
 DOMAIN-SUFFIX,ithome.com
+DOMAIN-SUFFIX,ixigua.com
 DOMAIN-SUFFIX,jianshu.io
 DOMAIN-SUFFIX,jiguang.cn
 DOMAIN-SUFFIX,jomoxc.com
@@ -2766,6 +2755,7 @@ DOMAIN-SUFFIX,ruiwen.com
 DOMAIN-SUFFIX,sandai.net
 DOMAIN-SUFFIX,saxyit.com
 DOMAIN-SUFFIX,shifen.com
+DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,sohucs.com
 DOMAIN-SUFFIX,soulapp.cn
 DOMAIN-SUFFIX,suning.com
@@ -2898,6 +2888,7 @@ DOMAIN-SUFFIX,solidot.org
 DOMAIN-SUFFIX,tbcache.com
 DOMAIN-SUFFIX,tencent.com
 DOMAIN-SUFFIX,tnkjmec.com
+DOMAIN-SUFFIX,toutiao.com
 DOMAIN-SUFFIX,udqqimg.com
 DOMAIN-SUFFIX,upaiyun.com
 DOMAIN-SUFFIX,volccdn.com
@@ -3114,6 +3105,7 @@ DOMAIN-SUFFIX,cowtransfer.com
 DOMAIN-SUFFIX,didichuxing.com
 DOMAIN-SUFFIX,geovisearth.com
 DOMAIN-SUFFIX,heytapimage.com
+DOMAIN-SUFFIX,ixiguavideo.com
 DOMAIN-SUFFIX,jcloudcache.com
 DOMAIN-SUFFIX,laiqukankan.com
 DOMAIN-SUFFIX,landiannews.com
@@ -3147,6 +3139,7 @@ DOMAIN-SUFFIX,zuimeitianqi.com
 DOMAIN-SUFFIX,alipayobjects.com
 DOMAIN-SUFFIX,cainiaoyizhan.com
 DOMAIN-SUFFIX,dl.bscstorage.net
+DOMAIN-SUFFIX,fengkongcloud.com
 DOMAIN-SUFFIX,pphimalayanrt.com
 DOMAIN-SUFFIX,tencent-cloud.com
 DOMAIN-SUFFIX,tencent-cloud.net
@@ -6919,6 +6912,7 @@ DOMAIN,speedtest01-cty-gfld-ma-prod.gcet.net
 DOMAIN,speedtest1.ric1.va.hostedbackbone.net
 DOMAIN,speedtestbirpara.meghbelabroadband.in
 DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,7h15_ru1353t_1s_m4d3_by_5ukk4w.skk.moe
 DOMAIN,los-angeles-speedtest.reliablesite.net
 DOMAIN,navegaooklafortaleza.navegamais.com.br
@@ -7059,48 +7053,48 @@ DOMAIN,mirrorlist.cdn.skk.moe
 DOMAIN,instant.arubanetworks.com
 DOMAIN,setmeup.arubanetworks.com
 DOMAIN-KEYWORD,cnki.net
-DOMAIN-KEYWORD,wanfangdata
-DOMAIN-KEYWORD,pkulaw
-DOMAIN-KEYWORD,westlawchina
-DOMAIN-KEYWORD,readcube
-DOMAIN-KEYWORD,sciencedirect
-DOMAIN-KEYWORD,elsevier
 DOMAIN-KEYWORD,deepdyve
 DOMAIN-KEYWORD,els-cdn
+DOMAIN-KEYWORD,elsevier
+DOMAIN-KEYWORD,pkulaw
+DOMAIN-KEYWORD,readcube
+DOMAIN-KEYWORD,sciencedirect
+DOMAIN-KEYWORD,wanfangdata
+DOMAIN-KEYWORD,westlawchina
 USER-AGENT,%E8%BF%85%E9%9B%B7
-PROCESS-NAME,v2ray
-PROCESS-NAME,xray
-PROCESS-NAME,ss-local
-PROCESS-NAME,clash
+PROCESS-NAME,BaiduNetdisk_mac
+PROCESS-NAME,BitComet
 PROCESS-NAME,ClashX
-PROCESS-NAME,trojan
-PROCESS-NAME,trojan-go
-PROCESS-NAME,privoxy
-PROCESS-NAME,cloudflared
-PROCESS-NAME,aria2c
-PROCESS-NAME,fdm
+PROCESS-NAME,DownloadService
 PROCESS-NAME,Folx
+PROCESS-NAME,LocalSend
+PROCESS-NAME,Logi Options
+PROCESS-NAME,Logi Options Daemon
 PROCESS-NAME,NetTransport
+PROCESS-NAME,SunloginClient_Desktop
+PROCESS-NAME,SunloginClient_Helper
 PROCESS-NAME,Thunder
 PROCESS-NAME,ThunderVIP
 PROCESS-NAME,Transmission
-PROCESS-NAME,transmission-daemon
-PROCESS-NAME,transmission-qt
-PROCESS-NAME,BitComet
-PROCESS-NAME,uTorrent
-PROCESS-NAME,qbittorrent*
-PROCESS-NAME,DownloadService
-PROCESS-NAME,qBittorrent
-PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,UUBooster
 PROCESS-NAME,WebTorrent
 PROCESS-NAME,WebTorrent Helper
 PROCESS-NAME,amuled
-PROCESS-NAME,LocalSend
-PROCESS-NAME,UUBooster
-PROCESS-NAME,tailscaled
+PROCESS-NAME,aria2c
+PROCESS-NAME,clash
+PROCESS-NAME,cloudflared
+PROCESS-NAME,fdm
 PROCESS-NAME,parsecd
-PROCESS-NAME,SunloginClient_Desktop
-PROCESS-NAME,SunloginClient_Helper
-PROCESS-NAME,BaiduNetdisk_mac
-PROCESS-NAME,Logi Options
-PROCESS-NAME,Logi Options Daemon
+PROCESS-NAME,privoxy
+PROCESS-NAME,qBittorrent
+PROCESS-NAME,qbittorrent*
+PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,ss-local
+PROCESS-NAME,tailscaled
+PROCESS-NAME,transmission-daemon
+PROCESS-NAME,transmission-qt
+PROCESS-NAME,trojan
+PROCESS-NAME,trojan-go
+PROCESS-NAME,uTorrent
+PROCESS-NAME,v2ray
+PROCESS-NAME,xray

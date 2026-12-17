@@ -107,7 +107,15 @@
       "name": "AppleDirect",
       "description": "Apple CDN 与中国大陆本土服务（直连）",
       "sources": [
-        { "url": "https://ruleset.skk.moe/List/domainset/apple_cdn.conf", "format": "domainset" },
+        { "path": "custom/apple_direct_extra.list" },
+        {
+          "url": "https://ruleset.skk.moe/List/domainset/apple_cdn.conf",
+          "format": "domainset",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,guzzoni.apple.com",
+            "DOMAIN-SUFFIX,guzzoni.smoot.apple.com"
+          ]
+        },
         { "url": "https://ruleset.skk.moe/List/non_ip/apple_cn.conf" }
       ]
     },
@@ -240,7 +248,12 @@
       "name": "Proxy",
       "description": "海外常用服务与全量代理聚合（skk.moe global/stream/microsoft/telegram/apple_services + QuixoticHeart + 历史补漏）",
       "sources": [
-        { "url": "https://ruleset.skk.moe/List/non_ip/apple_services.conf" },
+        {
+          "url": "https://ruleset.skk.moe/List/non_ip/apple_services.conf",
+          "exclude_rules": [
+            "DOMAIN-SUFFIX,cdn-apple.com"
+          ]
+        },
         { "url": "https://ruleset.skk.moe/List/non_ip/microsoft.conf" },
         { "url": "https://ruleset.skk.moe/List/non_ip/telegram.conf" },
         { "url": "https://ruleset.skk.moe/List/ip/telegram.conf" },

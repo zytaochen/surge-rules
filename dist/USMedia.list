@@ -1,5 +1,5 @@
 # USMedia - 美国流媒体与美国专用站点（skk.moe stream_us + USMedia + TopCashback US）
-# Rules: 135 (deduplicated/pruned: 18)
+# Rules: 134 (deduplicated/pruned: 17)
 # Sources:
 #   - custom/us_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/stream_us.conf
@@ -7,7 +7,6 @@
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/USMedia/USMedia.list
 
 DOMAIN-SUFFIX,topcashback.com
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,fox.com
 DOMAIN-SUFFIX,hulu.tv
 DOMAIN-SUFFIX,hulu.us
@@ -44,15 +43,15 @@ DOMAIN,dashasiafox.akamaized.net
 DOMAIN-SUFFIX,production-public.tubi.io
 DOMAIN,staticasiafox.akamaized.net
 DOMAIN,bcbolt446c5271-a.akamaihd.net
+USER-AGENT,DPlus*
 USER-AGENT,FOX NOW*
 USER-AGENT,FOXPlus*
 USER-AGENT,Hulu*
-USER-AGENT,encoreTVB*
-USER-AGENT,TVer-Release*
-USER-AGENT,DPlus*
-USER-AGENT,discovery+*
 USER-AGENT,PPlus*
 USER-AGENT,PeacockMobile*
+USER-AGENT,TVer-Release*
+USER-AGENT,discovery+*
+USER-AGENT,encoreTVB*
 PROCESS-NAME,com.hulu.plus
 DOMAIN,espn.api.edge.bamgrid.com
 DOMAIN,espn.hb.omtrdc.net

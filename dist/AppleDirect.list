@@ -1,10 +1,11 @@
 # AppleDirect - Apple CDN 与中国大陆本土服务（直连）
-# Rules: 167 (deduplicated/pruned: 3)
+# Rules: 155 (deduplicated/pruned: 12)
 # Sources:
+#   - custom/apple_direct_extra.list
 #   - https://ruleset.skk.moe/List/domainset/apple_cdn.conf
 #   - https://ruleset.skk.moe/List/non_ip/apple_cn.conf
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,cds.apple.com
 DOMAIN-SUFFIX,cl1.apple.com
@@ -43,12 +44,10 @@ DOMAIN-SUFFIX,is3.mzstatic.com
 DOMAIN-SUFFIX,is4.mzstatic.com
 DOMAIN-SUFFIX,is5.mzstatic.com
 DOMAIN-SUFFIX,itunes.apple.com
-DOMAIN-SUFFIX,ml.cdn-apple.com
 DOMAIN-SUFFIX,swdist.apple.com
 DOMAIN-SUFFIX,swscan.apple.com
 DOMAIN-SUFFIX,sylvan.apple.com
 DOMAIN-SUFFIX,apps.mzstatic.com
-DOMAIN-SUFFIX,guzzoni.apple.com
 DOMAIN-SUFFIX,init-kt.apple.com
 DOMAIN-SUFFIX,pancake.apple.com
 DOMAIN-SUFFIX,sequoia.apple.com
@@ -57,7 +56,6 @@ DOMAIN-SUFFIX,swallow.apple.com
 DOMAIN-SUFFIX,appldnld.apple.com
 DOMAIN-SUFFIX,init.ess.apple.com
 DOMAIN-SUFFIX,cdsassets.apple.com
-DOMAIN-SUFFIX,cstat.cdn-apple.com
 DOMAIN-SUFFIX,gs-loc-cn.apple.com
 DOMAIN-SUFFIX,iphone-ld.apple.com
 DOMAIN-SUFFIX,seed.siri.apple.com
@@ -77,7 +75,6 @@ DOMAIN-SUFFIX,is5-ssl.mzstatic.com
 DOMAIN-SUFFIX,probe.siri.apple.com
 DOMAIN-SUFFIX,weatherkit.apple.com
 DOMAIN-SUFFIX,adcdownload.apple.com
-DOMAIN-SUFFIX,appleid.cdn-apple.com
 DOMAIN-SUFFIX,cdn1.apple-mapkit.com
 DOMAIN-SUFFIX,cdn2.apple-mapkit.com
 DOMAIN-SUFFIX,cdn3.apple-mapkit.com
@@ -87,8 +84,6 @@ DOMAIN-SUFFIX,experiments.apple.com
 DOMAIN-SUFFIX,gsp11-cn.ls.apple.com
 DOMAIN-SUFFIX,gsp12-cn.ls.apple.com
 DOMAIN-SUFFIX,gsp13-cn.ls.apple.com
-DOMAIN-SUFFIX,mensura.cdn-apple.com
-DOMAIN-SUFFIX,updates.cdn-apple.com
 DOMAIN-SUFFIX,weather-map.apple.com
 DOMAIN-SUFFIX,appldnld.g.aaplimg.com
 DOMAIN-SUFFIX,gspe19-cn.ls.apple.com
@@ -99,7 +94,6 @@ DOMAIN-SUFFIX,configuration.apple.com
 DOMAIN-SUFFIX,devimages-cdn.apple.com
 DOMAIN-SUFFIX,gspe21-ssl.ls.apple.com
 DOMAIN-SUFFIX,gspe35-ssl.ls.apple.com
-DOMAIN-SUFFIX,guzzoni.smoot.apple.com
 DOMAIN-SUFFIX,itunesconnect.apple.com
 DOMAIN-SUFFIX,cdn-cn1.apple-mapkit.com
 DOMAIN-SUFFIX,cdn-cn2.apple-mapkit.com
@@ -111,9 +105,7 @@ DOMAIN-SUFFIX,gsp85-cn-ssl.ls.apple.com
 DOMAIN-SUFFIX,devstreaming-cdn.apple.com
 DOMAIN-SUFFIX,gspe19-cn-ssl.ls.apple.com
 DOMAIN-SUFFIX,gspe79-cn-ssl.ls.apple.com
-DOMAIN-SUFFIX,publicassets.cdn-apple.com
 DOMAIN-SUFFIX,stocks-sparkline.apple.com
-DOMAIN-SUFFIX,updates-http.cdn-apple.com
 DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,seed-sequoia.siri.apple.com
 DOMAIN-SUFFIX,seed-swallow.siri.apple.com
@@ -128,11 +120,9 @@ DOMAIN-SUFFIX,sh-pod2-smp-device.apple.com
 DOMAIN-SUFFIX,smp-device-content.apple.com
 DOMAIN-SUFFIX,tj-pod1-smp-device.apple.com
 DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net
-DOMAIN-SUFFIX,shazam-insights.cdn-apple.com
 DOMAIN-SUFFIX,clientflow.apple.com.akadns.net
 DOMAIN-SUFFIX,guzzoni-apple-com.v.aaplimg.com
 DOMAIN-SUFFIX,mesu-china.apple.com.akadns.net
-DOMAIN-SUFFIX,store.storeimages.cdn-apple.com
 DOMAIN-SUFFIX,swallow-apple-com.v.aaplimg.com
 DOMAIN-SUFFIX,swscan-cdn.apple.com.akadns.net
 DOMAIN-SUFFIX,adcdownload.apple.com.akadns.net
@@ -141,7 +131,6 @@ DOMAIN-SUFFIX,gspe19-cn.ls-apple.com.akadns.net
 DOMAIN-SUFFIX,oscdn.origin-apple.com.akadns.net
 DOMAIN-SUFFIX,valid.origin-apple.com.akadns.net
 DOMAIN-SUFFIX,weather-data.apple.com.akadns.net
-DOMAIN-SUFFIX,app-site-association.cdn-apple.com
 DOMAIN-SUFFIX,configuration.apple.com.akadns.net
 DOMAIN-SUFFIX,dd-cdn.origin-apple.com.akadns.net
 DOMAIN-SUFFIX,swcatalog-cdn.apple.com.akadns.net

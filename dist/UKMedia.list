@@ -1,11 +1,10 @@
 # UKMedia - 英国及欧洲流媒体（skk.moe stream_eu + UKMedia）
-# Rules: 36 (deduplicated/pruned: 9)
+# Rules: 35 (deduplicated/pruned: 8)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/stream_eu.conf
 #   - https://ruleset.skk.moe/List/ip/stream_eu.conf
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/UKMedia/UKMedia.list
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,itv.com
 DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbci.co.uk
@@ -14,8 +13,8 @@ DOMAIN-SUFFIX,tvlicensing.co.uk
 DOMAIN,itvpnpmobile-a.akamaihd.net
 DOMAIN-KEYWORD,bbcfmt
 DOMAIN-KEYWORD,uk-live
-USER-AGENT,ITV_Player*
 USER-AGENT,BBCiPlayer*
+USER-AGENT,ITV_Player*
 DOMAIN,itvpnp.live.ott.irdeto.com
 DOMAIN,itvpnp.stage.ott.irdeto.com
 DOMAIN,vod-dash-ww-live.akamaized.net

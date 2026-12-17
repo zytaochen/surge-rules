@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -176,6 +177,8 @@ def load_source(spec: dict, cache: dict[str, str]) -> list[str]:
         rules = [r for r in rules if r.split(",", 1)[0] not in IP_TYPES]
     if not rules:
         label = spec.get("path") or spec.get("url")
+        if spec.get("allow_empty") or re.search(r"^#\s*Size:\s*0\s*$", text, re.MULTILINE):
+            return []
         raise RuntimeError(f"Source produced 0 valid rules: {label}")
 
     exclude_urls = spec.get("exclude_urls") or []
