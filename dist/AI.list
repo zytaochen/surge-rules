@@ -1,5 +1,5 @@
 # AI - 第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）
-# Rules: 1137 (deduplicated/pruned: 59)
+# Rules: 1136 (deduplicated/pruned: 59)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf
 #   - https://ruleset.skk.moe/List/ip/ai.conf
@@ -904,7 +904,6 @@ IP-CIDR,191.235.98.189/32,no-resolve
 IP-CIDR,191.235.237.21/32,no-resolve
 IP-CIDR,191.239.243.128/32,no-resolve
 IP-ASN,399358,no-resolve
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,alkalicore-pa.clients.google.com

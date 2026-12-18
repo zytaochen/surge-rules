@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7090 (deduplicated/pruned: 277)
+# Rules: 7093 (deduplicated/pruned: 277)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -4186,6 +4186,7 @@ DOMAIN,speedtest.vee.com.tw
 DOMAIN,speedtest.vpsfree.es
 DOMAIN-SUFFIX,speedtest.warian.net
 DOMAIN,speedtest.westpa.net
+DOMAIN,speedtest.wifiman.at
 DOMAIN,speedtest.wsp.net.br
 DOMAIN,speedtest.xipnet.com
 DOMAIN,speedtest.yalniz.net
@@ -5183,6 +5184,7 @@ DOMAIN,speedtest.meerfarbig.net
 DOMAIN,speedtest.mia.upx.net.br
 DOMAIN,speedtest.mtl.cooptel.ca
 DOMAIN,speedtest.mum.excitel.in
+DOMAIN,speedtest.nerdpol.online
 DOMAIN,speedtest.netcalibre.net
 DOMAIN,speedtest.netwifi.com.tr
 DOMAIN,speedtest.nuclearhost.it
@@ -6003,6 +6005,7 @@ DOMAIN,speedtest-nl.hyperfilter.com
 DOMAIN,speedtest-sossano.wifiweb.it
 DOMAIN,speedtest-syd.thecore.net.au
 DOMAIN,speedtest-tr.atakanozban.com
+DOMAIN,speedtest-tucson.ideatek.com
 DOMAIN,speedtest-wichita.kanren.net
 DOMAIN,speedtest-zion.fireflyva.com
 DOMAIN,speedtest.airnetnetworks.com
