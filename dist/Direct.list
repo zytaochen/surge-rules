@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7093 (deduplicated/pruned: 277)
+# Rules: 7095 (deduplicated/pruned: 277)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -3782,6 +3782,7 @@ DOMAIN,speedtest.eyg01.nl
 DOMAIN,speedtest.fhsu.edu
 DOMAIN,speedtest.fiuc.net
 DOMAIN,speedtest.hbci.com
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.inoc.net
 DOMAIN,speedtest.itel.com
 DOMAIN,speedtest.k-fo.net
@@ -4162,6 +4163,7 @@ DOMAIN,speedtest.netafy.com
 DOMAIN,speedtest.nethiz.net
 DOMAIN,speedtest.netpool.in
 DOMAIN,speedtest.netrack.ru
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.oopaya.com
 DOMAIN,speedtest.opiquad.it
 DOMAIN,speedtest.quadro.net
