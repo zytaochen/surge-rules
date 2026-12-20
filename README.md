@@ -42,7 +42,7 @@ python3 scripts/build.py
 
 - 16 个规则集必须完整；每个集合有固定数量下限。
 - 相比上一次发布，数量减少超过 20% 或增加超过 50% 时停止发布，等待人工审查。
-- 按主配置当前规则集顺序，对 Gmail、YouTube、Gemini、OpenAI、Apple PCC、Disney+、台湾视频 CDN 等 25 个域名做首个匹配归属检查。
+- 按主配置当前规则集顺序，对 Gmail、YouTube、Gemini、OpenAI、Apple PCC、Disney+、台湾视频 CDN 等 43 个域名用例做首个匹配归属检查。
 - 失败时不覆盖 `dist/`。数量阈值是防止异常更新的保护，合理的大规模调整也需要先审查再修改阈值。
 
 ```bash
@@ -54,6 +54,21 @@ python3 scripts/build.py
 域名回归只模拟 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD；不模拟 IP、DNS、设备条件或完整 Surge 引擎。主配置规则顺序变更时，需要同步审查 `quality.json`，并用 Surge `rule explain` 验证实际策略链。
 
 Push 和 Pull Request 执行离线检查，不立即拉上游改变线上规则。每天的定时任务继续自动更新；需要提前发布时，在 Actions 手动运行并选择 `refresh_upstream=true`。发布任务仅在检查通过后推送，不强制覆盖变化的分支；更新前后产物保留为 Actions artifact 14 天，Git 历史长期保留。失败原因在 Actions 日志中查看。
+
+## 规则冲突与上游差异
+
+AI 自维护清单包含 v0.dev、v0.app、lovable.dev 和 bolt.new。与上游合并时按原逻辑去重。Netflix 的 `exclude_exact` 在父域裁剪之前仅排除 onetrust.com 和 us-west-2.amazonaws.com 两个宽泛后缀，保留服务专属子域。网站负载均衡器另用受限的 AWS 通配规则匹配。Disney 的隐私门户继续由 Disney 列表负责。
+
+- 跨列表检查按首次命中顺序报告完全重复、父域、关键词和通配符覆盖。后缀使用根域和一个示例子域抽样，不能穷举任意模式的交集。重叠可能是有意安排，因此保留原规则，关键用例错分会阻止发布。
+- 共享基础设施检查拦截专用列表对已列共享根域、常见 AWS 区域后缀及宽泛关键词和通配符的匹配。Proxy 是通用兜底。现有 Google 关键词和 Disney 的美东 API Gateway 后缀作为明确例外列在 quality.json 中，报告仍会标出。
+- 每天定时、主分支相关推送和手动运行生成只读参考报告。v2fly 递归读取选定 AI、Google、视频、开发、游戏分类，跳过广告、遥测、正则及带过滤条件的 include。Loyalsoldier 的 Google、Apple、iCloud、GFW 补充缺口，Direct 和 Proxy 作为交叉核对标签。仅展示候选，不自动合入。候选的 current 为空表示未命中仓库域名规则，实际仍可能命中设备规则、GeoIP 或 FINAL。
+
+在 Actions 对应运行的 Artifacts 下载 `published-audit-*`、`candidate-audit-*`（构建时）和 `upstream-review-*`。参考报告含两份上游提交号，按上次成功缓存区分新增、变化、消失的候选。首次或缓存失效时建立基线。比较基于本次检出的已发布规则，独立于日常构建，参考源不可用不会覆盖任何规则。报告保留 14 天。
+
+```sh
+python3 scripts/audit_rules.py --out reports/published.json
+python3 scripts/upstream_diff.py --v2fly /path/to/domain-list-community --loyal /path/to/surge-rules-release --state review-state/last.json --out reports/upstream.json
+```
 
 ## 本地主配置保护（不上传任何本地文件）
 

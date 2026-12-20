@@ -254,7 +254,9 @@ def main() -> int:
             source_labels.append(src.get("path") or src.get("url"))
             raw_rules.extend(load_source(src, cache))
 
-        final_rules, removed = deduplicate_and_prune(raw_rules)
+        # Drop just the shared roots before pruning, retaining service-specific children.
+        excluded = set(item.get("exclude_exact", []))
+        final_rules, removed = deduplicate_and_prune([r for r in raw_rules if r not in excluded])
         if not final_rules:
             raise RuntimeError(f"Output {name} ended up empty")
 

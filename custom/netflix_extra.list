@@ -1,0 +1,2 @@
+# Match the website load balancer family without claiming the entire AWS region.
+DOMAIN-WILDCARD,apiproxy-website-nlb-prod-*.amazonaws.com

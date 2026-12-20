@@ -140,6 +140,7 @@
       "name": "AI",
       "description": "第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）",
       "sources": [
+        { "path": "custom/ai_extra.list" },
         { "url": "https://ruleset.skk.moe/List/non_ip/ai.conf" },
         { "url": "https://ruleset.skk.moe/List/ip/ai.conf" },
         { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list" }
@@ -148,7 +149,9 @@
     {
       "name": "Netflix",
       "description": "Netflix 专用规则（QuixoticHeart 活跃上游 + 历史补漏）",
+      "exclude_exact": ["DOMAIN-SUFFIX,onetrust.com", "DOMAIN-SUFFIX,us-west-2.amazonaws.com"],
       "sources": [
+        { "path": "custom/netflix_extra.list" },
         { "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/netflix.list" },
         { "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Netflix/Netflix.list" }
       ]

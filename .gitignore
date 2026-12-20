@@ -11,3 +11,6 @@ __pycache__/
 local/
 backups/
 outputs/
+review-state/
+reports/
+upstream/

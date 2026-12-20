@@ -1,10 +1,15 @@
 # AI - 第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）
-# Rules: 1136 (deduplicated/pruned: 59)
+# Rules: 1140 (deduplicated/pruned: 59)
 # Sources:
+#   - custom/ai_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf
 #   - https://ruleset.skk.moe/List/ip/ai.conf
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
 
+DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,bolt.new
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,ai.com

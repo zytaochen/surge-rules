@@ -42,6 +42,63 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate published rules
         run: python3 scripts/validate_rules.py
+      - name: Check cross-list overlaps and shared infrastructure
+        run: python3 scripts/audit_rules.py --out reports/published.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-audit-${{ github.run_id }}
+          path: reports/published.json
+          retention-days: 14
+          if-no-files-found: error
+
+  review-upstreams:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: v2fly/domain-list-community
+          path: upstream/v2fly
+          sparse-checkout: data
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Loyalsoldier/surge-rules
+          ref: release
+          path: upstream/loyal
+          sparse-checkout: ruleset
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: review-state
+          key: review-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            review-v1-
+      - name: Compare reference domains without importing them
+        run: |
+          python3 scripts/upstream_diff.py --v2fly upstream/v2fly --loyal upstream/loyal --state review-state/last.json --out reports/upstream.json
+          git -C upstream/v2fly rev-parse HEAD > reports/v2fly.sha
+          git -C upstream/loyal rev-parse HEAD > reports/loyal.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-review-${{ github.run_id }}
+          path: reports/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/cache/save@v4
+        with:
+          path: review-state
+          key: review-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
   update:
     needs: checks
@@ -61,6 +118,14 @@ jobs:
         run: python3 scripts/build.py
       - name: Verify candidate against previous publication
         run: python3 scripts/validate_rules.py --previous "$RUNNER_TEMP/previous-dist"
+      - name: Compare semantic overlaps against previous publication
+        run: python3 scripts/audit_rules.py --previous "$RUNNER_TEMP/previous-dist" --out reports/candidate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-audit-${{ github.run_id }}
+          path: reports/candidate.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Preserve before and after artifacts
         uses: actions/upload-artifact@v4
         with:

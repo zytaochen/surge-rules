@@ -39,7 +39,30 @@
   },
   "min_previous_ratio": 0.8,
   "max_previous_ratio": 1.5,
+  "shared_exceptions": {
+    "Google": ["DOMAIN-KEYWORD,google"],
+    "Disney": ["DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com"]
+  },
   "domain_cases": [
+    {"host": "v0.dev", "expected": "AI"},
+    {"host": "api.v0.dev", "expected": "AI"},
+    {"host": "v0.app", "expected": "AI"},
+    {"host": "lovable.dev", "expected": "AI"},
+    {"host": "bolt.new", "expected": "AI"},
+    {"host": "disney-portal.my.onetrust.com", "expected": "Disney"},
+    {"host": "notary-submissions-prod.s3.us-west-2.amazonaws.com", "expected": "Proxy"},
+    {"host": "unrelated.us-west-2.amazonaws.com", "expected": "Proxy"},
+    {"host": "apiproxy-website-nlb-prod-example.us-west-2.amazonaws.com", "expected": "Netflix"},
+    {"host": "apiproxy-device-prod-nlb-example.us-west-2.amazonaws.com", "expected": "Netflix"},
+    {"host": "dualstack.apiproxy-example.us-west-2.amazonaws.com", "expected": "Netflix"},
+    {"host": "dualstack.ichnaea-web-example.us-west-2.amazonaws.com", "expected": "Netflix"},
+    {"host": "example.nflxvideo.net", "expected": "Netflix"},
+    {"host": "cdn.example.disneyplus.com", "expected": "Disney"},
+    {"host": "chatgpt.com", "expected": "AI"},
+    {"host": "api.chatgpt.com", "expected": "AI"},
+    {"host": "auth.openai.com", "expected": "AI"},
+    {"host": "cdn.oaistatic.com", "expected": "AI"},
+    {"host": "files.oaiusercontent.com", "expected": "AI"},
     {
       "host": "mail.google.com",
       "expected": "Google"
@@ -63,10 +86,6 @@
     {
       "host": "rr1---sn-a5mekn6z.googlevideo.com",
       "expected": "YouTube"
-    },
-    {
-      "host": "chatgpt.com",
-      "expected": "AI"
     },
     {
       "host": "api.openai.com",

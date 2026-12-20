@@ -6,6 +6,7 @@ import argparse
 import fnmatch
 import json
 from pathlib import Path
+from audit_rules import shared_findings
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -39,6 +40,9 @@ def validate(contents: dict[str, str], contract: dict, previous: dict[str, str] 
         raise ValueError('Output names/order differ from the reviewed contract')
     parsed = {name: rules(text) for name, text in contents.items()}
     counts = {name: len(items) for name, items in parsed.items()}
+    for finding in shared_findings(parsed, contract):
+        if not finding['reviewed']:
+            errors.append(f"{finding['list']}: shared infrastructure rule {finding['rule']}")
     for name, items in parsed.items():
         minimum = contract['minimum_counts'][name]
         if len(items) < minimum:
