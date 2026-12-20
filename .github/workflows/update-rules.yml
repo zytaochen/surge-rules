@@ -2,43 +2,83 @@ name: Update Surge Rulesets
 
 on:
   schedule:
-    # 每天 04:00 (UTC+8) 自动同步上游规则并去重构建
+    # 北京时间每天 04:00；失败时保留最后一次成功的 dist。
     - cron: "0 20 * * *"
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - "custom/**"
+      - "dist/**"
       - "sources.json"
-      - "scripts/build.py"
+      - "quality.json"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/update-rules.yml"
+  pull_request:
   workflow_dispatch:
+    inputs:
+      refresh_upstream:
+        description: "Fetch upstream and publish only after all gates pass"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: surge-rules-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Offline regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate published rules
+        run: python3 scripts/validate_rules.py
 
-      - name: Build and deduplicate rulesets
+  update:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_upstream))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Keep previous publication
+        run: cp -R dist "$RUNNER_TEMP/previous-dist"
+      - name: Build candidate and validate before writing
         run: python3 scripts/build.py
-
-      - name: Commit updated rulesets
+      - name: Verify candidate against previous publication
+        run: python3 scripts/validate_rules.py --previous "$RUNNER_TEMP/previous-dist"
+      - name: Preserve before and after artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rules-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            dist
+            ${{ runner.temp }}/previous-dist
+          retention-days: 14
+          if-no-files-found: error
+      - name: Publish verified rules
         run: |
           if [ -n "$(git status --porcelain dist/)" ]; then
+            git diff --stat -- dist/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add dist/
-            git commit -m "chore: update aggregated Surge rulesets"
+            git commit -m "chore: publish verified Surge rulesets"
+            # No force or automatic rebase: a changed head aborts publication.
             git push
           else
             echo "No rule changes detected."

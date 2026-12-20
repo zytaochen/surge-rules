@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "scope": "Domain-only first-match regression in the configured ruleset order; not a full Surge routing simulator.",
+  "routing_order": [
+    "TWMedia",
+    "HKMedia",
+    "YouTube",
+    "Google",
+    "ApplePCC",
+    "AppleDirect",
+    "AI",
+    "Netflix",
+    "Disney",
+    "OverseasCNMedia",
+    "UKMedia",
+    "USMedia",
+    "Games",
+    "ChinaMedia",
+    "Direct",
+    "Proxy"
+  ],
+  "minimum_counts": {
+    "AI": 795,
+    "AppleDirect": 109,
+    "ApplePCC": 14,
+    "ChinaMedia": 312,
+    "Direct": 4966,
+    "Disney": 165,
+    "Games": 767,
+    "Google": 630,
+    "HKMedia": 30,
+    "Netflix": 886,
+    "OverseasCNMedia": 23,
+    "Proxy": 6378,
+    "TWMedia": 91,
+    "UKMedia": 24,
+    "USMedia": 93,
+    "YouTube": 133
+  },
+  "min_previous_ratio": 0.8,
+  "max_previous_ratio": 1.5,
+  "domain_cases": [
+    {
+      "host": "mail.google.com",
+      "expected": "Google"
+    },
+    {
+      "host": "accounts.google.com",
+      "expected": "Google"
+    },
+    {
+      "host": "gemini.google.com",
+      "expected": "Google"
+    },
+    {
+      "host": "generativelanguage.googleapis.com",
+      "expected": "Google"
+    },
+    {
+      "host": "www.youtube.com",
+      "expected": "YouTube"
+    },
+    {
+      "host": "rr1---sn-a5mekn6z.googlevideo.com",
+      "expected": "YouTube"
+    },
+    {
+      "host": "chatgpt.com",
+      "expected": "AI"
+    },
+    {
+      "host": "api.openai.com",
+      "expected": "AI"
+    },
+    {
+      "host": "chat.openai.com",
+      "expected": "AI"
+    },
+    {
+      "host": "muse.ai",
+      "expected": "AI"
+    },
+    {
+      "host": "apple-relay.apple.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "apple-relay.cloudflare.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "cp4.cloudflare.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "waitlist.issuer.apple.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "inference.issuer.apple.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "ropes.apple.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "mask.icloud.com",
+      "expected": "ApplePCC"
+    },
+    {
+      "host": "drama-kktv.cdn.hinet.net",
+      "expected": "TWMedia"
+    },
+    {
+      "host": "www.catchplay.com",
+      "expected": "TWMedia"
+    },
+    {
+      "host": "www.linetv.tw",
+      "expected": "TWMedia"
+    },
+    {
+      "host": "www.disneyplus.com",
+      "expected": "Disney"
+    },
+    {
+      "host": "example.media.dssott.com",
+      "expected": "Disney"
+    },
+    {
+      "host": "www.netflix.com",
+      "expected": "Netflix"
+    },
+    {
+      "host": "topcashback.cn",
+      "expected": "Direct"
+    },
+    {
+      "host": "github.com",
+      "expected": "Proxy"
+    }
+  ]
+}

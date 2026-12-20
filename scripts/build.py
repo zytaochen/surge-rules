@@ -12,6 +12,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from validate_rules import load_dist, validate
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "sources.json"
 DIST_DIR = ROOT / "dist"
@@ -266,6 +268,13 @@ def main() -> int:
         content = "\n".join(header_lines + final_rules) + "\n"
         staged[DIST_DIR / f"{name}.list"] = content
         summary.append((name, len(final_rules), removed))
+
+    # Gate the complete candidate before touching the last published files.
+    contract = json.loads((ROOT / "quality.json").read_text(encoding="utf-8"))
+    if [item["name"] for item in outputs] != contract["routing_order"]:
+        raise RuntimeError("sources.json order differs from reviewed quality.json")
+    validate({path.stem: content for path, content in staged.items()},
+             contract, load_dist(DIST_DIR))
 
     # Only write to dist/ once ALL upstream fetches and validations succeed
     DIST_DIR.mkdir(parents=True, exist_ok=True)
