@@ -2,3 +2,6 @@
 DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,time.apple.com
 DOMAIN-SUFFIX,time.asia.apple.com
+
+# Apple TV 视频点播，仅匹配此主机
+DOMAIN,vod-ap-aoc.tv.apple.com

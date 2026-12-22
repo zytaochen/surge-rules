@@ -75,6 +75,7 @@
     "Disney": ["DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com"]
   },
   "domain_cases": [
+    {"host": "vod-ap-aoc.tv.apple.com", "expected": "AppleDirect"},
     {"host": "gamma.app", "expected": "AI"},
     {"host": "public-api.gamma.app", "expected": "AI"},
     {"host": "v0.dev", "expected": "AI"},
