@@ -42,7 +42,8 @@ python3 scripts/build.py
 
 - 16 个规则集必须完整；每个集合有固定数量下限。
 - 相比上一次发布，数量减少超过 20% 或增加超过 50% 时停止发布，等待人工审查。
-- 按主配置当前规则集顺序，对 Gmail、YouTube、Gemini、OpenAI、Apple PCC、Disney+、台湾视频 CDN 等 43 个域名用例做首个匹配归属检查。
+- 按规则集顺序检查 45 个关键域名和 17 个国内游戏域名的根域及示例子域，共 79 个用例。Games 在去重前排除 `domestic_games` 中的根域和子域，保留其他游戏平台。11 个根域应归 Direct，6 个应归 ChinaMedia。归属有误或 Games 中残留受保护的明确域名时停止发布。
+- 定时构建下载上游时，超时、临时 DNS 或网络故障、HTTP 408、429、500、502、503、504 最多尝试 5 次，间隔 2、5、15、30 秒。其他构建最多尝试 3 次。遇到数字形式的 Retry-After 会按较长间隔等待，超过 60 秒或格式不支持时停止。空响应、证书错误、规则校验失败不重试。
 - 失败时不覆盖 `dist/`。数量阈值是防止异常更新的保护，合理的大规模调整也需要先审查再修改阈值。
 
 ```bash
@@ -57,7 +58,9 @@ Push 和 Pull Request 执行离线检查，不立即拉上游改变线上规则�
 
 ## 规则冲突与上游差异
 
-AI 自维护清单包含 v0.dev、v0.app、lovable.dev 和 bolt.new。与上游合并时按原逻辑去重。Netflix 的 `exclude_exact` 在父域裁剪之前仅排除 onetrust.com 和 us-west-2.amazonaws.com 两个宽泛后缀，保留服务专属子域。网站负载均衡器另用受限的 AWS 通配规则匹配。Disney 的隐私门户继续由 Disney 列表负责。
+AI 自维护清单包含 v0.dev、v0.app、lovable.dev、bolt.new 和 gamma.app。与上游合并时按原逻辑去重。Netflix 的 `exclude_exact` 在父域裁剪之前仅排除 onetrust.com 和 us-west-2.amazonaws.com 两个宽泛后缀，保留服务专属子域。网站负载均衡器另用受限的 AWS 通配规则匹配。Disney 的隐私门户继续由 Disney 列表负责。
+
+报告的 `routing_violations` 单列违反归属约定的情况。即使两个策略出口相同，归属错误仍会阻止发布。`overlap_indices` 使用 `overlaps` 从 0 开始的行号，将重叠分为明确保留的兼容项、按 `audit_policy.assumed_exits` 推定同出口的项和待复核项。出口假设只用于解释报告，实际出口以 Surge 当前选择为准。候选报告在写入 dist 前生成，校验失败时也会上传已生成的报告。
 
 - 跨列表检查按首次命中顺序报告完全重复、父域、关键词和通配符覆盖。后缀使用根域和一个示例子域抽样，不能穷举任意模式的交集。重叠可能是有意安排，因此保留原规则，关键用例错分会阻止发布。
 - 共享基础设施检查拦截专用列表对已列共享根域、常见 AWS 区域后缀及宽泛关键词和通配符的匹配。Proxy 是通用兜底。现有 Google 关键词和 Disney 的美东 API Gateway 后缀作为明确例外列在 quality.json 中，报告仍会标出。

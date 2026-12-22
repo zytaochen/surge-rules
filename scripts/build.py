@@ -4,8 +4,12 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import errno
+from http.client import IncompleteRead
 import json
+import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -55,27 +59,44 @@ IP_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
 USER_AGENT = "surge-rules-builder/1.0 (+https://github.com)"
 
 
-def fetch_url(url: str, cache: dict[str, str], retries: int = 3) -> str:
+def transient(err: Exception) -> bool:
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in {408, 429, 500, 502, 503, 504}
+    cause = err.reason if isinstance(err, urllib.error.URLError) else err
+    if isinstance(cause, socket.gaierror):
+        return cause.errno == socket.EAI_AGAIN
+    return isinstance(cause, (TimeoutError, ConnectionError, IncompleteRead)) or (
+        isinstance(cause, OSError) and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ETIMEDOUT})
+
+
+def fetch_url(url: str, cache: dict[str, str]) -> str:
     if url in cache:
         return cache[url]
-    last_err: Exception | None = None
-    for attempt in range(1, retries + 1):
+    delays = (2, 5, 15, 30) if os.getenv("GITHUB_EVENT_NAME") == "schedule" else (2, 5)
+    for attempt in range(len(delays) + 1):
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 status = getattr(resp, "status", 200)
                 if status != 200:
-                    raise RuntimeError(f"HTTP {status}")
+                    raise urllib.error.HTTPError(url, status, "Unexpected response", resp.headers, None)
                 text = resp.read().decode("utf-8-sig")
                 if not text.strip():
                     raise RuntimeError("Empty response body")
                 cache[url] = text
                 return text
-        except Exception as err:  # noqa: BLE001
-            last_err = err
-            if attempt < retries:
-                time.sleep(attempt * 2)
-    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
+        except (OSError, IncompleteRead) as err:
+            if not transient(err) or attempt == len(delays):
+                raise
+            delay = delays[attempt]
+            if isinstance(err, urllib.error.HTTPError):
+                hint = (err.headers or {}).get("Retry-After")
+                if hint is not None:
+                    if not hint.isdigit() or int(hint) > 60:
+                        raise
+                    delay = max(delay, int(hint))
+            print(f"Temporary download failure ({type(err).__name__}), retry {attempt+1}/{len(delays)} in {delay}s", file=sys.stderr)
+            time.sleep(delay)
 
 
 def normalize_rule(raw_line: str, fmt: str) -> str | None:
@@ -234,6 +255,14 @@ def prefetch_all_urls(outputs: list[dict]) -> dict[str, str]:
     return cache
 
 
+def filter_domestic_games(rows: list[str], protected: dict) -> list[str]:
+    suffixes = set(protected)
+    return [r for r in rows if not (
+        r.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")) and
+        is_subsumed_by_suffix(r.split(",", 1)[1].lower().rstrip("."), suffixes, True)
+    )]
+
+
 def main() -> int:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     outputs = manifest.get("outputs", [])
@@ -241,6 +270,7 @@ def main() -> int:
         print("No outputs configured in sources.json", file=sys.stderr)
         return 1
 
+    contract = json.loads((ROOT / "quality.json").read_text(encoding="utf-8"))
     cache = prefetch_all_urls(outputs)
     staged: dict[Path, str] = {}
     summary: list[tuple[str, int, int]] = []
@@ -254,7 +284,9 @@ def main() -> int:
             source_labels.append(src.get("path") or src.get("url"))
             raw_rules.extend(load_source(src, cache))
 
-        # Drop just the shared roots before pruning, retaining service-specific children.
+        if name == "Games":
+            raw_rules = filter_domestic_games(raw_rules, contract.get("domestic_games", {}))
+        # For shared infrastructure only drop the listed roots, keeping specific children.
         excluded = set(item.get("exclude_exact", []))
         final_rules, removed = deduplicate_and_prune([r for r in raw_rules if r not in excluded])
         if not final_rules:
@@ -272,11 +304,14 @@ def main() -> int:
         summary.append((name, len(final_rules), removed))
 
     # Gate the complete candidate before touching the last published files.
-    contract = json.loads((ROOT / "quality.json").read_text(encoding="utf-8"))
     if [item["name"] for item in outputs] != contract["routing_order"]:
         raise RuntimeError("sources.json order differs from reviewed quality.json")
-    validate({path.stem: content for path, content in staged.items()},
-             contract, load_dist(DIST_DIR))
+    candidate = {path.stem: content for path, content in staged.items()}
+    previous = load_dist(DIST_DIR)
+    if os.getenv("CANDIDATE_AUDIT"):
+        from audit_rules import write_report
+        write_report(candidate, previous or None, contract, Path(os.environ["CANDIDATE_AUDIT"]))
+    validate(candidate, contract, previous)
 
     # Only write to dist/ once ALL upstream fetches and validations succeed
     DIST_DIR.mkdir(parents=True, exist_ok=True)

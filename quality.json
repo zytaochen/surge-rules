@@ -39,11 +39,44 @@
   },
   "min_previous_ratio": 0.8,
   "max_previous_ratio": 1.5,
+  "domestic_games": {
+    "4399.com": "Direct",
+    "9game.cn": "Direct",
+    "aligames.com": "Direct",
+    "benghuai.com": "Direct",
+    "bh3.com": "Direct",
+    "mihayo.com": "Direct",
+    "mihoyo.com": "Direct",
+    "miyoushe.com": "Direct",
+    "wmsj.cn": "Direct",
+    "xoyocdn.com": "Direct",
+    "yuanshen.com": "Direct",
+    "bilibiligame.cn": "ChinaMedia",
+    "bilibiligame.co": "ChinaMedia",
+    "bilibiligame.net": "ChinaMedia",
+    "biligame.co": "ChinaMedia",
+    "biligame.com": "ChinaMedia",
+    "biligame.net": "ChinaMedia"
+  },
+  "audit_policy": {
+    "assumed_exits": {"Google":"US", "YouTube":"US", "AI":"US", "Games":"DIRECT", "Direct":"DIRECT", "ChinaMedia":"DIRECT"},
+    "intentional": [
+      ["YouTube", "Google", "googlevideo.com"],
+      ["Google", "AI", "google.com"],
+      ["Google", "AI", "googleapis.com"],
+      ["Google", "AI", "google.dev"],
+      ["ApplePCC", "AI", "apple-relay.mask.apple-dns.net"],
+      ["AI", "Proxy", "suno.com"],
+      ["Disney", "Proxy", "disney-portal.my.onetrust.com"]
+    ]
+  },
   "shared_exceptions": {
     "Google": ["DOMAIN-KEYWORD,google"],
     "Disney": ["DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com"]
   },
   "domain_cases": [
+    {"host": "gamma.app", "expected": "AI"},
+    {"host": "public-api.gamma.app", "expected": "AI"},
     {"host": "v0.dev", "expected": "AI"},
     {"host": "api.v0.dev", "expected": "AI"},
     {"host": "v0.app", "expected": "AI"},

@@ -3,6 +3,7 @@ from collections import defaultdict
 import argparse
 import fnmatch
 import json
+import os
 from pathlib import Path
 import re
 
@@ -86,32 +87,95 @@ def overlaps(parsed, order):
                     yield (name, rule, winner, via, host)
 
 
+def routing_checks(parsed, contract):
+    index = Index(parsed, contract['routing_order'])
+    cases = list(contract['domain_cases'])
+    protected = contract.get('domestic_games', {})
+    for root, owner in protected.items():
+        cases.extend({'host': host, 'expected': owner} for host in (root, 'probe.' + root))
+    violations = []
+    for case in cases:
+        actual, via = index.first(case['host'])
+        if actual != case['expected']:
+            violations.append({**case, 'actual': actual, 'via': via})
+    for rule in parsed.get('Games', []):
+        kind, _, host = rule.partition(',')
+        if kind not in ('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-WILDCARD'):
+            continue
+        host = host.lower().rstrip('.')
+        for root, owner in protected.items():
+            if host == root or host.endswith('.' + root):
+                violations.append(dict(host=host, expected=owner, actual='Games', via=rule,
+                                       reason='forbidden Games entry'))
+                break
+    return len(cases), violations
+
+
+def classify(row, index, policy):
+    later, rule, first, _, sample = row
+    kind, _, value = rule.partition(',')
+    if sample == 'duplicate' and kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
+        return 'needs_review'
+    host = value if sample == 'duplicate' else sample
+    winner, _ = index.first(host)
+    if winner != first or (sample == 'duplicate' and kind == 'DOMAIN-SUFFIX'
+                            and index.first('probe.' + host)[0] != winner):
+        return 'needs_review'
+    for earlier, shadowed, root in policy.get('intentional', []):
+        if (winner, later) == (earlier, shadowed) and (host == root or host.endswith('.' + root)):
+            return 'intentional'
+    exits = policy.get('assumed_exits', {})
+    if exits.get(winner) and exits[winner] == exits.get(later):
+        return 'same_assumed_exit'
+    return 'needs_review'
+
+
+def write_report(contents, previous, contract, out):
+    from validate_rules import rules
+    order = contract['routing_order']
+
+    def read(data):
+        return {n: rules(s) for n, s in data.items()}
+
+    parsed = read(contents)
+    found = set(overlaps(parsed, order))
+    prior = set(overlaps(read(previous), order)) if previous is not None else None
+    shared = list(shared_findings(parsed, contract))
+    checked, violations = routing_checks(parsed, contract)
+    index = Index(parsed, order)
+    buckets = {key: [] for key in ('intentional', 'same_assumed_exit', 'needs_review')}
+    for pos, row in enumerate(sorted(found)):
+        buckets[classify(row, index, contract.get('audit_policy', {}))].append(pos)
+    report = {'fields': ['later_list', 'later_rule', 'first_list', 'covering_rule', 'sample_or_duplicate'],
+              'checked_hosts': checked, 'routing_violations': violations,
+              'overlap_indices': buckets,
+              'overlaps': sorted(found), 'new_overlaps': sorted(found-prior) if prior is not None else None,
+              'shared_infrastructure': shared}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+    summary = (f'{checked} hosts checked, {len(violations)} violations. ' +
+               ', '.join(f'{key} = {len(rows)}' for key, rows in buckets.items()))
+    print(summary)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:
+            print(f'### {out.stem} rules audit\n\n{summary}\n', file=stream)
+    print('Overlap records:', len(found), 'new:', len(found-prior) if prior is not None else 'baseline',
+          'shared rules:', len(shared))
+    return report
+
+
 def main():
-    from validate_rules import load_dist, rules
+    from validate_rules import load_dist
     parser = argparse.ArgumentParser()
     parser.add_argument('--dist', type=Path, default=ROOT/'dist')
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     contract = json.loads((ROOT/'quality.json').read_text())
-    order = contract['routing_order']
-
-    def read(path):
-        return {n: rules(s) for n, s in load_dist(path).items()}
-
-    parsed = read(args.dist)
-    found = set(overlaps(parsed, order))
-    prior = set(overlaps(read(args.previous), order)) if args.previous else None
-    shared = list(shared_findings(parsed, contract))
-    report = {'fields': ['later_list', 'later_rule', 'first_list', 'covering_rule', 'sample_or_duplicate'],
-              'overlaps': sorted(found), 'new_overlaps': sorted(found-prior) if prior is not None else None,
-              'shared_infrastructure': shared}
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
-    print('Overlap records:', len(found), 'new:', len(found-prior) if prior is not None else 'baseline',
-          'shared rules:', len(shared))
-    if any(not row['reviewed'] for row in shared):
-        raise SystemExit('Unexpected shared service scope')
+    report = write_report(load_dist(args.dist), load_dist(args.previous) if args.previous else None,
+                          contract, args.out)
+    if report['routing_violations'] or any(not r['reviewed'] for r in report['shared_infrastructure']):
+        raise SystemExit('Routing or shared-service regression, see audit report')
 
 
 if __name__ == '__main__':

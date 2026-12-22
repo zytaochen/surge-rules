@@ -38,13 +38,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check cross-list overlaps and shared infrastructure
+        run: python3 scripts/audit_rules.py --out reports/published.json
       - name: Offline regression tests
         run: python3 -m unittest discover -s tests -v
       - name: Validate published rules
         run: python3 scripts/validate_rules.py
-      - name: Check cross-list overlaps and shared infrastructure
-        run: python3 scripts/audit_rules.py --out reports/published.json
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('reports/published.json') != ''
         with:
           name: published-audit-${{ github.run_id }}
           path: reports/published.json
@@ -115,14 +116,15 @@ jobs:
       - name: Keep previous publication
         run: cp -R dist "$RUNNER_TEMP/previous-dist"
       - name: Build candidate and validate before writing
+        env:
+          CANDIDATE_AUDIT: reports/candidate.json
         run: python3 scripts/build.py
       - name: Verify candidate against previous publication
         run: python3 scripts/validate_rules.py --previous "$RUNNER_TEMP/previous-dist"
-      - name: Compare semantic overlaps against previous publication
-        run: python3 scripts/audit_rules.py --previous "$RUNNER_TEMP/previous-dist" --out reports/candidate.json
       - name: Run regression tests on candidate
         run: python3 -m unittest discover -s tests -v
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('reports/candidate.json') != ''
         with:
           name: candidate-audit-${{ github.run_id }}
           path: reports/candidate.json

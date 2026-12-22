@@ -1,5 +1,5 @@
 # Games - 海外游戏平台（QuixoticHeart games + Epic / Sony / Steam / Nintendo）
-# Rules: 1339 (deduplicated/pruned: 198)
+# Rules: 1322 (deduplicated/pruned: 198)
 # Sources:
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/games.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Epic/Epic.list
@@ -112,7 +112,6 @@ DOMAIN-SUFFIX,3839video.com
 DOMAIN-SUFFIX,3dmjiasu.com
 DOMAIN-SUFFIX,3lateral.com
 DOMAIN-SUFFIX,4399.cn
-DOMAIN-SUFFIX,4399.com
 DOMAIN-SUFFIX,4399.net
 DOMAIN-SUFFIX,4399api.com
 DOMAIN-SUFFIX,4399api.net
@@ -141,7 +140,6 @@ DOMAIN-SUFFIX,71acg.net
 DOMAIN-SUFFIX,7k7k.com
 DOMAIN-SUFFIX,7road.com
 DOMAIN-SUFFIX,99jiasu.net
-DOMAIN-SUFFIX,9game.cn
 DOMAIN-SUFFIX,9xgame.com
 DOMAIN-SUFFIX,abdf002.com
 DOMAIN-SUFFIX,ac-pocketcamp.com
@@ -155,7 +153,6 @@ DOMAIN-SUFFIX,aki-game.net
 DOMAIN-SUFFIX,aki-game2.com
 DOMAIN-SUFFIX,aki-game2.net
 DOMAIN-SUFFIX,akspeedy.com
-DOMAIN-SUFFIX,aligames.com
 DOMAIN-SUFFIX,amdgaming.com
 DOMAIN-SUFFIX,amiibo.com
 DOMAIN-SUFFIX,anthemgame.com
@@ -195,19 +192,11 @@ DOMAIN-SUFFIX,bejeweledstars.com
 DOMAIN-SUFFIX,bejewled-stars.com
 DOMAIN-SUFFIX,benefitsforeveryworld.com
 DOMAIN-SUFFIX,benfuip.com
-DOMAIN-SUFFIX,benghuai.com
 DOMAIN-SUFFIX,beth.games
 DOMAIN-SUFFIX,bethesda.net
 DOMAIN-SUFFIX,bethesdagamestudios.com
 DOMAIN-SUFFIX,bethsoft.com
-DOMAIN-SUFFIX,bh3.com
 DOMAIN-SUFFIX,bhsr.com
-DOMAIN-SUFFIX,bilibiligame.cn
-DOMAIN-SUFFIX,bilibiligame.co
-DOMAIN-SUFFIX,bilibiligame.net
-DOMAIN-SUFFIX,biligame.co
-DOMAIN-SUFFIX,biligame.com
-DOMAIN-SUFFIX,biligame.net
 DOMAIN-SUFFIX,bioware.com
 DOMAIN-SUFFIX,biowarestore.com
 DOMAIN-SUFFIX,bistudio.com
@@ -611,9 +600,7 @@ DOMAIN-SUFFIX,me4399.com
 DOMAIN-SUFFIX,media-rockstargames-com.akamaized.net
 DOMAIN-SUFFIX,mhystatic.com
 DOMAIN-SUFFIX,mhyurl.cn
-DOMAIN-SUFFIX,mihayo.com
 DOMAIN-SUFFIX,mihayou.com
-DOMAIN-SUFFIX,mihoyo.com
 DOMAIN-SUFFIX,mihoyocg.com
 DOMAIN-SUFFIX,mihoyogift.com
 DOMAIN-SUFFIX,mihoyomall.com
@@ -631,7 +618,6 @@ DOMAIN-SUFFIX,mirrorsedge.jp
 DOMAIN-SUFFIX,mirrorsedge.net
 DOMAIN-SUFFIX,mirrorsedge2.com
 DOMAIN-SUFFIX,mirrorsedge2d.com
-DOMAIN-SUFFIX,miyoushe.com
 DOMAIN-SUFFIX,mo.co
 DOMAIN-SUFFIX,mobimon.com.tw
 DOMAIN-SUFFIX,modernwarships.com
@@ -1123,7 +1109,6 @@ DOMAIN-SUFFIX,wiiugamepad.com
 DOMAIN-SUFFIX,wiivc.net
 DOMAIN-SUFFIX,wildriftesports.com
 DOMAIN-SUFFIX,winegame.net
-DOMAIN-SUFFIX,wmsj.cn
 DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,wmupd.com
 DOMAIN-SUFFIX,wo1wan.com
@@ -1172,7 +1157,6 @@ DOMAIN-SUFFIX,xishanju.com
 DOMAIN-SUFFIX,xn--mts47c3w9b1qr.cn
 DOMAIN-SUFFIX,xn--mts47c3w9b1qr.net
 DOMAIN-SUFFIX,xoyo.com
-DOMAIN-SUFFIX,xoyocdn.com
 DOMAIN-SUFFIX,xunyou.com
 DOMAIN-SUFFIX,xunyou.mobi
 DOMAIN-SUFFIX,xxghh.biz
@@ -1197,7 +1181,6 @@ DOMAIN-SUFFIX,yostar.co.jp
 DOMAIN-SUFFIX,yostar.net
 DOMAIN-SUFFIX,yostarplat.com
 DOMAIN-SUFFIX,youba.com
-DOMAIN-SUFFIX,yuanshen.com
 DOMAIN-SUFFIX,yuelun.com
 DOMAIN-SUFFIX,yugioh-card.com
 DOMAIN-SUFFIX,yxhapi.com

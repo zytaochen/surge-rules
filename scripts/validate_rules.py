@@ -6,7 +6,7 @@ import argparse
 import fnmatch
 import json
 from pathlib import Path
-from audit_rules import shared_findings
+from audit_rules import routing_checks, shared_findings
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,13 +57,12 @@ def validate(contents: dict[str, str], contract: dict, previous: dict[str, str] 
                 errors.append(f'{name}: count fell from {old} to {len(items)}')
             if old and len(items) > old * contract['max_previous_ratio']:
                 errors.append(f'{name}: count grew from {old} to {len(items)}')
-    for case in contract['domain_cases']:
-        winner = next((name for name in order if any(domain_match(rule, case['host']) for rule in parsed[name])), None)
-        if winner != case['expected']:
-            errors.append(f"{case['host']}: expected {case['expected']}, got {winner}")
+    checked, violations = routing_checks(parsed, contract)
+    for case in violations:
+        errors.append(f"{case['host']}: expected {case['expected']}, got {case['actual']}")
     if errors:
         raise ValueError('\n'.join(errors))
-    return {'counts': counts, 'domain_cases_passed': len(contract['domain_cases'])}
+    return {'counts': counts, 'domain_cases_passed': checked}
 
 
 def load_dist(path: Path) -> dict[str, str]:

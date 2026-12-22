@@ -57,7 +57,9 @@ class Audit(unittest.TestCase):
                     (p/'custom'/f).write_bytes((ROOT/'custom'/f).read_bytes())
                 build.main()
             result = load_dist(p/'dist')
-            self.assertEqual(len(rules(result['AI'])),4)
+            self.assertEqual(set(rules(result['AI'])), {
+                'DOMAIN-SUFFIX,' + host for host in ('v0.dev', 'v0.app', 'lovable.dev', 'bolt.new', 'gamma.app')
+            })
             self.assertEqual(len(rules(result['Netflix'])),2)
             self.assertIn('DOMAIN-SUFFIX,service.us-west-2.amazonaws.com', rules(result['Netflix']))
 
