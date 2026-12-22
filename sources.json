@@ -139,6 +139,7 @@
     {
       "name": "AI",
       "description": "第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）",
+      "exclude_exact": ["DOMAIN-SUFFIX,lovable.app"],
       "sources": [
         { "path": "custom/ai_extra.list" },
         { "url": "https://ruleset.skk.moe/List/non_ip/ai.conf" },

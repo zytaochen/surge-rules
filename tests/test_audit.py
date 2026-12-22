@@ -46,7 +46,7 @@ class Audit(unittest.TestCase):
             (p/'sources.json').write_text(json.dumps({'outputs': selected}))
             (p/'quality.json').write_text(json.dumps({'routing_order': ['AI','Netflix'],
                 'minimum_counts': {'AI':4,'Netflix':2}, 'domain_cases': []}))
-            raw = {'AI':'DOMAIN-SUFFIX,v0.dev\nDOMAIN-SUFFIX,bolt.new\n',
+            raw = {'AI':'DOMAIN-SUFFIX,v0.dev\nDOMAIN-SUFFIX,bolt.new\nDOMAIN-SUFFIX,lovable.app\n',
                    'Netflix':'DOMAIN-SUFFIX,onetrust.com\nDOMAIN-SUFFIX,us-west-2.amazonaws.com\n'
                              'DOMAIN-SUFFIX,service.us-west-2.amazonaws.com\n'}
             cache = {s['url']:raw[item['name']] for item in selected for s in item['sources'] if 'url' in s}

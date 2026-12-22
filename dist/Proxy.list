@@ -1,5 +1,5 @@
 # Proxy - 海外常用服务与全量代理聚合（skk.moe global/stream/microsoft/telegram/apple_services + QuixoticHeart + 历史补漏）
-# Rules: 9112 (deduplicated/pruned: 2727)
+# Rules: 9108 (deduplicated/pruned: 2727)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/apple_services.conf
 #   - https://ruleset.skk.moe/List/non_ip/microsoft.conf
@@ -2001,7 +2001,6 @@ DOMAIN-SUFFIX,chainalysis.com
 DOMAIN-SUFFIX,chainbroker.io
 DOMAIN-SUFFIX,chippay.com
 DOMAIN-SUFFIX,clearpool.finance
-DOMAIN-SUFFIX,cloudbet.com
 DOMAIN-SUFFIX,coin.dance
 DOMAIN-SUFFIX,coinalyze.net
 DOMAIN-SUFFIX,coincheck.com
@@ -2205,7 +2204,6 @@ DOMAIN-SUFFIX,tokenterminal.com
 DOMAIN-SUFFIX,tokenview.com
 DOMAIN-SUFFIX,tradeblock.com
 DOMAIN-SUFFIX,traderjoexyz.com
-DOMAIN-SUFFIX,transferwise.com
 DOMAIN-SUFFIX,trezor.io
 DOMAIN-SUFFIX,tronlink.org
 DOMAIN-SUFFIX,truefi.io
@@ -2220,11 +2218,9 @@ DOMAIN-SUFFIX,walletconnect.org
 DOMAIN-SUFFIX,watchtheburn.com
 DOMAIN-SUFFIX,web3modal.org
 DOMAIN-SUFFIX,wintermute.com
-DOMAIN-SUFFIX,wise.com
 DOMAIN-SUFFIX,wisecoin.com
 DOMAIN-SUFFIX,wiseid.com
 DOMAIN-SUFFIX,wisekey.com
-DOMAIN-SUFFIX,wmtransfer.com
 DOMAIN-SUFFIX,wsot2022.com
 DOMAIN-SUFFIX,xhpjc6-cdn-settings.appsflyersdk.com
 DOMAIN-SUFFIX,xlayer.tech
