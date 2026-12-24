@@ -1,5 +1,5 @@
 # Games - 海外游戏平台（QuixoticHeart games + Epic / Sony / Steam / Nintendo）
-# Rules: 1322 (deduplicated/pruned: 196)
+# Rules: 1324 (deduplicated/pruned: 196)
 # Sources:
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/games.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Epic/Epic.list
@@ -479,6 +479,7 @@ DOMAIN-SUFFIX,huanle.com
 DOMAIN-SUFFIX,humancoexperience.com
 DOMAIN-SUFFIX,humblebundle.com
 DOMAIN-SUFFIX,hutpromos.com
+DOMAIN-SUFFIX,hygxbgd.com
 DOMAIN-SUFFIX,hyprsense.com
 DOMAIN-SUFFIX,i3839.com
 DOMAIN-SUFFIX,ihykb.com
@@ -602,6 +603,7 @@ DOMAIN-SUFFIX,mhystatic.com
 DOMAIN-SUFFIX,mhyurl.cn
 DOMAIN-SUFFIX,mihayou.com
 DOMAIN-SUFFIX,mihoyocg.com
+DOMAIN-SUFFIX,mihoyocloud.com
 DOMAIN-SUFFIX,mihoyogift.com
 DOMAIN-SUFFIX,mihoyomall.com
 DOMAIN-SUFFIX,miitomo.com
