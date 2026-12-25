@@ -1,5 +1,5 @@
 # Proxy - 海外常用服务与全量代理聚合（skk.moe global/stream/microsoft/telegram/apple_services + QuixoticHeart + 历史补漏）
-# Rules: 9108 (deduplicated/pruned: 2727)
+# Rules: 9109 (deduplicated/pruned: 2727)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/apple_services.conf
 #   - https://ruleset.skk.moe/List/non_ip/microsoft.conf
@@ -1922,6 +1922,7 @@ DOMAIN-SUFFIX,binance.org
 DOMAIN-SUFFIX,binance.vision
 DOMAIN-SUFFIX,binanceapi.com
 DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
 DOMAIN-SUFFIX,binanceru.net
 DOMAIN-SUFFIX,binancezh.biz
 DOMAIN-SUFFIX,binancezh.cc

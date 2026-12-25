@@ -1,5 +1,5 @@
 # Google - Google 全家桶 + Antigravity / .google / .goog / API / Public DNS
-# Rules: 900 (deduplicated/pruned: 660)
+# Rules: 901 (deduplicated/pruned: 660)
 # Sources:
 #   - custom/google_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/google.list
@@ -37,6 +37,7 @@ DOMAIN-SUFFIX,advertiserscommunity.com
 DOMAIN-SUFFIX,adwords-community.com
 DOMAIN-SUFFIX,adwords.com
 DOMAIN-SUFFIX,adwordsexpress.com
+DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,android
 DOMAIN-SUFFIX,android.com
