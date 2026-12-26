@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7140 (deduplicated/pruned: 277)
+# Rules: 7144 (deduplicated/pruned: 277)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -2760,6 +2760,7 @@ DOMAIN-SUFFIX,shifen.com
 DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,sohucs.com
 DOMAIN-SUFFIX,soulapp.cn
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,suning.com
 DOMAIN-SUFFIX,szbdyd.com
 DOMAIN-SUFFIX,taobao.com
@@ -2861,6 +2862,7 @@ DOMAIN-SUFFIX,kdslife.com
 DOMAIN-SUFFIX,keepcdn.com
 DOMAIN,kms.03k.org
 DOMAIN-SUFFIX,ksosoft.com
+DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,kwaicdn.com
 DOMAIN-SUFFIX,landian.vip
 DOMAIN-SUFFIX,leetcode.cn
@@ -5018,6 +5020,7 @@ DOMAIN,speedtest2.digimobil.es
 DOMAIN,speedtest2.il.mycci.net
 DOMAIN,speedtest2.openfiber.it
 DOMAIN,speedtest2.pa.mycci.net
+DOMAIN,speedtest2.poohslab.xyz
 DOMAIN,speedtest3nl.quickqc.nl
 DOMAIN,speedtest4.digimobil.es
 DOMAIN,speedtest5.fybercom.net
@@ -6590,6 +6593,7 @@ DOMAIN,speedtest.isplinkdigital.com.br
 DOMAIN,speedtest.japanettelecom.com.br
 DOMAIN,speedtest.joshicommunication.in
 DOMAIN,speedtest.kc2.everfastfiber.com
+DOMAIN,speedtest.makscommunications.in
 DOMAIN,speedtest.peariverbroadband.com
 DOMAIN,speedtest.pinguimtelecom.net.br
 DOMAIN,speedtest.saidnettelecom.com.br
