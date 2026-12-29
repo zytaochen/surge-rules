@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7150 (deduplicated/pruned: 316)
+# Rules: 7151 (deduplicated/pruned: 316)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -3571,6 +3571,7 @@ DOMAIN,sp.tulipgroup.io
 DOMAIN,sp1.atcc-gns.net
 DOMAIN,sp1.ecolink.coop
 DOMAIN,sp1.vlink.net.br
+DOMAIN,sp1.vmofiber.com
 DOMAIN,sp3.atcc-gns.net
 DOMAIN,sp7.atcc-gns.net
 DOMAIN,speed.fiber23.it
