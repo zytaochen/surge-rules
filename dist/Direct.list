@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7151 (deduplicated/pruned: 316)
+# Rules: 7153 (deduplicated/pruned: 316)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -3509,6 +3509,7 @@ DOMAIN,st.ruinet.work
 DOMAIN,st1.ligtel.com
 DOMAIN,str.seyfert.in
 DOMAIN,test.intred.it
+DOMAIN,ak.dropmail.icu
 DOMAIN,de.riospeed.com
 DOMAIN,istanbul.sth.tr
 DOMAIN,ld1.vayutel.net
@@ -6977,6 +6978,7 @@ DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,7h15_ru1353t_1s_m4d3_by_5ukk4w.skk.moe
 DOMAIN,los-angeles-speedtest.reliablesite.net
 DOMAIN,navegaooklafortaleza.navegamais.com.br
+DOMAIN,speednet-jutaitelecom.brsserver.com.br
 DOMAIN,speedtest-tesa.coelhotecnologia.com.br
 DOMAIN,speedtest.mirror.digitalpacific.com.au
 DOMAIN,speedtest.thn.lon.network.as201838.net
