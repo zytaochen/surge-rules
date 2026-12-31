@@ -1,5 +1,5 @@
 # TWMedia - 台湾流媒体 + HBO Max（skk.moe stream_tw + HBO Max + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）
-# Rules: 130 (deduplicated/pruned: 42)
+# Rules: 131 (deduplicated/pruned: 42)
 # Sources:
 #   - custom/tw_media_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/stream_tw.conf
@@ -54,6 +54,7 @@ USER-AGENT,KKTV*
 USER-AGENT,LINE TV*
 USER-AGENT,com.kktv.ios.kktv*
 PROCESS-NAME,com.linecorp.linetv
+DOMAIN,d1mgq2hv32qvw2.cloudfront.net
 DOMAIN-SUFFIX,beforeigners.com
 DOMAIN-SUFFIX,brightline.tv
 DOMAIN-SUFFIX,cinemax.com

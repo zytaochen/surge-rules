@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7153 (deduplicated/pruned: 316)
+# Rules: 7159 (deduplicated/pruned: 316)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -2672,8 +2672,10 @@ DOMAIN-SUFFIX,hc-cdn.com
 DOMAIN-SUFFIX,hemaos.com
 DOMAIN-SUFFIX,heytap.com
 DOMAIN-SUFFIX,huawei.com
+DOMAIN-SUFFIX,huazhu.com
 DOMAIN-SUFFIX,huolala.cn
 DOMAIN-SUFFIX,hwccpc.com
+DOMAIN-SUFFIX,hworld.com
 DOMAIN-SUFFIX,hwtrip.com
 DOMAIN,i.dell.com
 DOMAIN-SUFFIX,ipanda.com
@@ -3053,6 +3055,7 @@ DOMAIN-SUFFIX,fqnovelpic.com
 DOMAIN-SUFFIX,guoguo-app.com
 DOMAIN-SUFFIX,heytapmobi.com
 DOMAIN-SUFFIX,hihonorcdn.com
+DOMAIN-SUFFIX,hypergryph.com
 DOMAIN-SUFFIX,icourse163.org
 DOMAIN-SUFFIX,kuaishouzt.com
 DOMAIN-SUFFIX,leleketang.com
@@ -3103,6 +3106,7 @@ DOMAIN-SUFFIX,taopiaopiao.com
 DOMAIN-SUFFIX,toutiaopage.com
 DOMAIN-SUFFIX,xiaoaisound.com
 DOMAIN-SUFFIX,aicoinstorge.com
+DOMAIN,api.deepseek.com
 DOMAIN-SUFFIX,baiducontent.com
 DOMAIN-SUFFIX,cailianpress.com
 DOMAIN-SUFFIX,hihonorcloud.com
@@ -3128,6 +3132,7 @@ DOMAIN-SUFFIX,cainiaoyizhan.com
 DOMAIN-SUFFIX,dl.bscstorage.net
 DOMAIN-SUFFIX,fengkongcloud.com
 DOMAIN-SUFFIX,pphimalayanrt.com
+DOMAIN-SUFFIX,servicewechat.com
 DOMAIN-SUFFIX,tencent-cloud.com
 DOMAIN-SUFFIX,tencent-cloud.net
 DOMAIN-SUFFIX,toutiaostatic.com
@@ -7037,6 +7042,7 @@ DOMAIN,ssrb-ict-irs-prod-speedtest-01.server.ufl.edu
 DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
 DOMAIN,th1s_rule5et_1s_m4d3_by_5ukk4w_ruleset.skk.moe
 DOMAIN,this_ruleset_is_made_by_sukkaw.ruleset.skk.moe
+DOMAIN,speedtest.xn--netcastrotelecomunicao-x4b9g.com.br
 DOMAIN,albuquerque-speedtest.sacredwindcommunications.com
 DOMAIN,secretspeedsterserver2364.cpe.nj.crnrstn.comcast.net
 DOMAIN-SUFFIX,lan

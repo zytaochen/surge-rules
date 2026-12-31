@@ -1,5 +1,5 @@
 # AI - 第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）
-# Rules: 1150 (deduplicated/pruned: 64)
+# Rules: 1151 (deduplicated/pruned: 64)
 # Sources:
 #   - custom/ai_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf
@@ -1055,6 +1055,7 @@ DOMAIN-SUFFIX,gateway.icloud.com
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
 DOMAIN-SUFFIX,grok.x.com
