@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7159 (deduplicated/pruned: 316)
+# Rules: 7162 (deduplicated/pruned: 316)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -3886,6 +3886,7 @@ DOMAIN,ookla-mi01.nexim.it
 DOMAIN,ookla-mil.seeweb.it
 DOMAIN,ookla.dl.as4755.net
 DOMAIN-SUFFIX,ookla.ham1.x-ion.de
+DOMAIN,ookla.kalafunga.net
 DOMAIN,ookla.mu.as6453.net
 DOMAIN,ookla.surnet.com.tr
 DOMAIN,ookla01.citynet.net
@@ -6161,6 +6162,7 @@ DOMAIN,speedtestlscr.vexusfiber.com
 DOMAIN,speedtestmadrid2.vodafone.es
 DOMAIN,speedtestmia.gethotwired.com
 DOMAIN,speedtestmm01.interplanet.it
+DOMAIN,speedtestserver.nntitalia.it
 DOMAIN,speedtestsirsa.tripleplay.in
 DOMAIN,speedtestvr01.interplanet.it
 DOMAIN,spetstfla04.timbrasil.com.br
@@ -6443,6 +6445,7 @@ DOMAIN,speedtest.bigventuresmedia.com
 DOMAIN-SUFFIX,speedtest.bluespanwireless.com
 DOMAIN,speedtest.bri01.launtel.net.au
 DOMAIN,speedtest.ceanettelecom.com.br
+DOMAIN,speedtest.clickinformatica.net
 DOMAIN,speedtest.colera.jctecnics.net
 DOMAIN,speedtest.csg1.jmfnetworks.net
 DOMAIN,speedtest.fiberlinknetwork.net

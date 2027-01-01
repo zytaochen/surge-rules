@@ -1,5 +1,5 @@
 # Games - 海外游戏平台（QuixoticHeart games + Epic / Sony / Steam / Nintendo）
-# Rules: 1431 (deduplicated/pruned: 196)
+# Rules: 1432 (deduplicated/pruned: 196)
 # Sources:
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/games.list
 #   - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Epic/Epic.list
@@ -225,6 +225,7 @@ DOMAIN-SUFFIX,blzddistkr1-a.akamaihd.net
 DOMAIN-SUFFIX,blzmedia-a.akamaihd.net
 DOMAIN-SUFFIX,blznav.akamaized.net
 DOMAIN-SUFFIX,blzstatic.cn
+DOMAIN-SUFFIX,blzstatic.com
 DOMAIN-SUFFIX,bnet.163.com
 DOMAIN-SUFFIX,bnetcmsus-a.akamaihd.net
 DOMAIN-SUFFIX,bnetproduct-a.akamaihd.net

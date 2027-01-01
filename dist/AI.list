@@ -1,5 +1,5 @@
 # AI - 第三方 AI 服务（skk.moe ai non_ip/ip + QuixoticHeart ai）
-# Rules: 1151 (deduplicated/pruned: 64)
+# Rules: 1152 (deduplicated/pruned: 64)
 # Sources:
 #   - custom/ai_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf
@@ -1144,6 +1144,7 @@ DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,workbuddy.ai
 DOMAIN-SUFFIX,youmind.ai
 DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
