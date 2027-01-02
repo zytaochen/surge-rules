@@ -87,3 +87,49 @@ class Audit(unittest.TestCase):
             self.assertEqual(index.first(case['host'])[0],case['expected'],case['host'])
         for host in ['example.lovable.app','notv0.dev','example.onetrust.com','other.us-west-2.amazonaws.com']:
             self.assertNotIn(index.first(host)[0],['AI','Netflix'])
+        for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn']:
+            self.assertNotEqual(index.first(host)[0], 'Reject', host)
+
+    def test_domainset_build_allowlist_and_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p/'custom').mkdir()
+            (p/'custom/ads.list').write_text('DOMAIN-SUFFIX,doubleclick.net\nDOMAIN,sub.doubleclick.net\n')
+            (p/'custom/allow.list').write_text('DOMAIN-SUFFIX,onetrust.com\nDOMAIN-SUFFIX,onetrust.io\n')
+            manifest = {'outputs': [{
+                'name': 'Reject',
+                'format': 'domainset',
+                'exclude_paths': ['custom/allow.list'],
+                'sources': [
+                    {'path': 'custom/ads.list'},
+                    {'url': 'https://example.invalid/reject.conf', 'format': 'domainset'},
+                ],
+            }]}
+            contract = {
+                'domainset_outputs': ['Reject'],
+                'routing_order': ['Reject'],
+                'minimum_counts': {'Reject': 2},
+                'min_previous_ratio': 0.8,
+                'max_previous_ratio': 1.5,
+                'domain_cases': [{'host': 'googleads.g.doubleclick.net', 'expected': 'Reject'}],
+            }
+            (p/'sources.json').write_text(json.dumps(manifest))
+            (p/'quality.json').write_text(json.dumps(contract))
+            upstream = '.onetrust.com\n.mobile-data.onetrust.io\n.applovin.com\ntracker.example\n'
+            cache = {'https://example.invalid/reject.conf': upstream}
+            with patch.multiple(build, ROOT=p, MANIFEST_PATH=p/'sources.json', DIST_DIR=p/'dist'), \
+                 patch.object(build, 'prefetch_all_urls', return_value=cache):
+                build.main()
+            out_file = p/'dist/Reject.domainset'
+            self.assertTrue(out_file.is_file())
+            text = out_file.read_text()
+            self.assertIn('# Format: domainset', text)
+            self.assertNotIn('onetrust', text)
+            self.assertEqual(set(rules(text)), {
+                'DOMAIN-SUFFIX,applovin.com',
+                'DOMAIN-SUFFIX,doubleclick.net',
+                'DOMAIN,tracker.example',
+            })
+            bad = {'Reject': '# Format: domainset\n<html>blocked</html>\n'}
+            with self.assertRaisesRegex(ValueError, 'malformed domainset'):
+                validate(bad, contract)

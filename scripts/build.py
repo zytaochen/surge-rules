@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate and deduplicate Surge rulesets defined in sources.json into dist/*.list."""
+"""Aggregate and deduplicate Surge rulesets defined in sources.json into dist/*.list and dist/*.domainset."""
 
 from __future__ import annotations
 
@@ -185,6 +185,61 @@ def deduplicate_and_prune(rules: list[str]) -> tuple[list[str], int]:
     return pruned, removed
 
 
+def filter_exclusions(
+    rules: list[str],
+    exclude_rules_raw: list[str] | None = None,
+    exclude_paths: list[str] | None = None,
+    exclude_urls: list[str] | None = None,
+    cache: dict[str, str] | None = None,
+) -> list[str]:
+    if not (exclude_rules_raw or exclude_paths or exclude_urls):
+        return rules
+    excluded_rules: set[str] = set()
+    excluded_suffixes: set[str] = set()
+
+    def register(er: str | None) -> None:
+        if er:
+            excluded_rules.add(er)
+            if er.startswith("DOMAIN-SUFFIX,"):
+                excluded_suffixes.add(er.split(",", 1)[1])
+
+    for er_raw in exclude_rules_raw or []:
+        register(normalize_rule(er_raw, fmt="ruleset"))
+    for ex_path in exclude_paths or []:
+        text = (ROOT / ex_path).read_text(encoding="utf-8-sig")
+        for er in parse_rules(text, fmt="ruleset"):
+            register(er)
+    for ex_url in exclude_urls or []:
+        ex_rules = parse_rules(fetch_url(ex_url, cache if cache is not None else {}), fmt="ruleset")
+        for er in ex_rules:
+            register(er)
+
+    filtered: list[str] = []
+    for r in rules:
+        if r in excluded_rules:
+            continue
+        if r.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")):
+            d = r.split(",", 1)[1]
+            if is_subsumed_by_suffix(d, excluded_suffixes, allow_self=True):
+                continue
+        filtered.append(r)
+    return filtered
+
+
+def format_domainset(rules: list[str]) -> list[str]:
+    tokens: list[str] = []
+    for r in rules:
+        kind, _, value = r.partition(",")
+        if kind == "DOMAIN-SUFFIX":
+            tokens.append("." + value)
+        elif kind == "DOMAIN":
+            tokens.append(value)
+        else:
+            raise RuntimeError(f"Unsupported rule type for domainset output: {r}")
+    tokens.sort(key=lambda t: (t.lstrip("."), 0 if t.startswith(".") else 1))
+    return tokens
+
+
 def load_source(spec: dict, cache: dict[str, str]) -> list[str]:
     fmt = spec.get("format", "ruleset")
     if "path" in spec:
@@ -204,42 +259,23 @@ def load_source(spec: dict, cache: dict[str, str]) -> list[str]:
             return []
         raise RuntimeError(f"Source produced 0 valid rules: {label}")
 
-    exclude_urls = spec.get("exclude_urls") or []
-    exclude_rules_raw = spec.get("exclude_rules") or []
-    if exclude_urls or exclude_rules_raw:
-        excluded_rules: set[str] = set()
-        excluded_suffixes: set[str] = set()
-        for er_raw in exclude_rules_raw:
-            er = normalize_rule(er_raw, fmt="ruleset")
-            if er:
-                excluded_rules.add(er)
-                if er.startswith("DOMAIN-SUFFIX,"):
-                    excluded_suffixes.add(er.split(",", 1)[1])
-        for ex_url in exclude_urls:
-            ex_rules = parse_rules(fetch_url(ex_url, cache), fmt="ruleset")
-            for er in ex_rules:
-                excluded_rules.add(er)
-                if er.startswith("DOMAIN-SUFFIX,"):
-                    excluded_suffixes.add(er.split(",", 1)[1])
-
-        filtered: list[str] = []
-        for r in rules:
-            if r in excluded_rules:
-                continue
-            if r.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")):
-                d = r.split(",", 1)[1]
-                if is_subsumed_by_suffix(d, excluded_suffixes, allow_self=True):
-                    continue
-            filtered.append(r)
-        rules = filtered
-
-    return rules
+    return filter_exclusions(
+        rules,
+        exclude_rules_raw=spec.get("exclude_rules"),
+        exclude_paths=spec.get("exclude_paths"),
+        exclude_urls=spec.get("exclude_urls"),
+        cache=cache,
+    )
 
 
 def prefetch_all_urls(outputs: list[dict]) -> dict[str, str]:
     urls: list[str] = []
     seen: set[str] = set()
     for item in outputs:
+        for u in item.get("exclude_urls") or []:
+            if u and u not in seen:
+                seen.add(u)
+                urls.append(u)
         for src in item["sources"]:
             for u in [src.get("url"), *(src.get("exclude_urls") or [])]:
                 if u and u not in seen:
@@ -278,6 +314,7 @@ def main() -> int:
     for item in outputs:
         name = item["name"]
         desc = item.get("description", "")
+        out_fmt = item.get("format", "ruleset")
         raw_rules: list[str] = []
         source_labels: list[str] = []
         for src in item["sources"]:
@@ -286,22 +323,42 @@ def main() -> int:
 
         if name == "Games":
             raw_rules = filter_domestic_games(raw_rules, contract.get("domestic_games", {}))
+        raw_rules = filter_exclusions(
+            raw_rules,
+            exclude_rules_raw=item.get("exclude_rules"),
+            exclude_paths=item.get("exclude_paths"),
+            exclude_urls=item.get("exclude_urls"),
+            cache=cache,
+        )
         # For shared infrastructure only drop the listed roots, keeping specific children.
         excluded = set(item.get("exclude_exact", []))
         final_rules, removed = deduplicate_and_prune([r for r in raw_rules if r not in excluded])
         if not final_rules:
             raise RuntimeError(f"Output {name} ended up empty")
 
+        if out_fmt == "domainset":
+            body_lines = format_domainset(final_rules)
+            out_path = DIST_DIR / f"{name}.domainset"
+            format_header = ["# Format: domainset"]
+        elif out_fmt == "ruleset":
+            body_lines = final_rules
+            out_path = DIST_DIR / f"{name}.list"
+            format_header = []
+        else:
+            raise ValueError(f"Unsupported output format for {name}: {out_fmt}")
+
         header_lines = [
             f"# {name} - {desc}",
-            f"# Rules: {len(final_rules)} (deduplicated/pruned: {removed})",
+            *format_header,
+            f"# Rules: {len(body_lines)} (deduplicated/pruned: {removed})",
             "# Sources:",
             *[f"#   - {s}" for s in source_labels],
+            *[f"#   - exclude: {p}" for p in item.get("exclude_paths") or []],
             "",
         ]
-        content = "\n".join(header_lines + final_rules) + "\n"
-        staged[DIST_DIR / f"{name}.list"] = content
-        summary.append((name, len(final_rules), removed))
+        content = "\n".join(header_lines + body_lines) + "\n"
+        staged[out_path] = content
+        summary.append((out_path.name, len(body_lines), removed))
 
     # Gate the complete candidate before touching the last published files.
     if [item["name"] for item in outputs] != contract["routing_order"]:
@@ -316,9 +373,10 @@ def main() -> int:
     # Only write to dist/ once ALL upstream fetches and validations succeed
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     expected_files = set(staged.keys())
-    for old_file in DIST_DIR.glob("*.list"):
-        if old_file not in expected_files:
-            old_file.unlink()
+    for pattern in ("*.list", "*.domainset"):
+        for old_file in DIST_DIR.glob(pattern):
+            if old_file not in expected_files:
+                old_file.unlink()
 
     for path, content in staged.items():
         path.write_text(content, encoding="utf-8")
@@ -326,8 +384,8 @@ def main() -> int:
     total_rules = sum(c for _, c, _ in summary)
     total_removed = sum(r for _, _, r in summary)
     print(f"Built {len(summary)} rulesets ({total_rules} total rules, {total_removed} duplicates/redundant pruned):")
-    for name, count, removed in summary:
-        print(f"  - {name}.list: {count} rules (-{removed})")
+    for filename, count, removed in summary:
+        print(f"  - {filename}: {count} rules (-{removed})")
     return 0
 
 

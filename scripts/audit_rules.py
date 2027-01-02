@@ -70,7 +70,7 @@ class Index:
 def overlaps(parsed, order):
     index = Index(parsed, order)
     seen = {}
-    for name in order:
+    for pos, name in enumerate(order):
         for rule in parsed[name]:
             kind, _, value = rule.partition(',')
             if kind not in ('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'):
@@ -78,7 +78,7 @@ def overlaps(parsed, order):
             if rule in seen and seen[rule] != name:
                 yield (name, rule, seen[rule], rule, 'duplicate')
             seen.setdefault(rule, name)
-            if kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
+            if pos == 0 or kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
                 continue
             hosts = [value] if kind == 'DOMAIN' else [value, 'probe.' + value]
             for host in hosts:
@@ -139,7 +139,8 @@ def write_report(contents, previous, contract, out):
 
     parsed = read(contents)
     found = set(overlaps(parsed, order))
-    prior = set(overlaps(read(previous), order)) if previous is not None else None
+    prior_parsed = read(previous) if previous is not None else None
+    prior = set(overlaps(prior_parsed, [n for n in order if n in prior_parsed])) if prior_parsed is not None else None
     shared = list(shared_findings(parsed, contract))
     checked, violations = routing_checks(parsed, contract)
     index = Index(parsed, order)

@@ -6,13 +6,42 @@ import argparse
 import fnmatch
 import json
 from pathlib import Path
+import re
 from audit_rules import routing_checks, shared_findings
 
 ROOT = Path(__file__).resolve().parent.parent
+DOMAINSET_RE = re.compile(r'^\.?[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?(?:\.[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?)*$')
 
 
-def rules(text: str) -> list[str]:
+def is_domainset_text(text: str) -> bool:
+    for line in text.splitlines()[:20]:
+        s = line.strip()
+        if not s:
+            continue
+        if s.lower() == '# format: domainset':
+            return True
+        if not s.startswith(('#', '//', ';')):
+            break
+    return False
+
+
+def raw_rules(text: str) -> list[str]:
     return [s.strip() for s in text.splitlines() if s.strip() and not s.lstrip().startswith(('#', '//', ';'))]
+
+
+def rules(text: str, fmt: str | None = None) -> list[str]:
+    items = raw_rules(text)
+    use_domainset = (fmt == 'domainset') if fmt is not None else is_domainset_text(text)
+    if not use_domainset:
+        return items
+    converted = []
+    for item in items:
+        low = item.lower()
+        if low.startswith('.'):
+            converted.append('DOMAIN-SUFFIX,' + low.lstrip('.'))
+        else:
+            converted.append('DOMAIN,' + low)
+    return converted
 
 
 def domain_match(rule: str, host: str) -> bool:
@@ -38,21 +67,32 @@ def validate(contents: dict[str, str], contract: dict, previous: dict[str, str] 
     errors = []
     if set(contents) != set(order) or len(order) != len(set(order)):
         raise ValueError('Output names/order differ from the reviewed contract')
-    parsed = {name: rules(text) for name, text in contents.items()}
+    domainset_outputs = set(contract.get('domainset_outputs', []))
+    raw_parsed = {name: raw_rules(text) for name, text in contents.items()}
+    parsed = {
+        name: rules(text, fmt='domainset' if name in domainset_outputs else 'ruleset')
+        for name, text in contents.items()
+    }
     counts = {name: len(items) for name, items in parsed.items()}
     for finding in shared_findings(parsed, contract):
         if not finding['reviewed']:
             errors.append(f"{finding['list']}: shared infrastructure rule {finding['rule']}")
     for name, items in parsed.items():
+        raw_items = raw_parsed[name]
         minimum = contract['minimum_counts'][name]
         if len(items) < minimum:
             errors.append(f'{name}: {len(items)} rules below minimum {minimum}')
         if len(items) != len(set(items)):
             errors.append(f'{name}: duplicate rules survived the build')
-        if any(',' not in s or s.startswith(('<', '{', '[')) for s in items):
-            errors.append(f'{name}: malformed rule or non-rule response')
+        if name in domainset_outputs:
+            if any(not DOMAINSET_RE.fullmatch(s.lower()) for s in raw_items):
+                errors.append(f'{name}: malformed domainset entry or non-rule response')
+        else:
+            if any(',' not in s or s.startswith(('<', '{', '[')) for s in raw_items):
+                errors.append(f'{name}: malformed rule or non-rule response')
         if previous is not None and name in previous:
-            old = len(rules(previous[name]))
+            prev_fmt = 'domainset' if name in domainset_outputs else 'ruleset'
+            old = len(rules(previous[name], fmt=prev_fmt))
             if old and len(items) < old * contract['min_previous_ratio']:
                 errors.append(f'{name}: count fell from {old} to {len(items)}')
             if old and len(items) > old * contract['max_previous_ratio']:
@@ -66,7 +106,13 @@ def validate(contents: dict[str, str], contract: dict, previous: dict[str, str] 
 
 
 def load_dist(path: Path) -> dict[str, str]:
-    return {p.stem: p.read_text(encoding='utf-8-sig') for p in path.glob('*.list')}
+    loaded: dict[str, str] = {}
+    for pattern in ('*.list', '*.domainset'):
+        for p in sorted(path.glob(pattern)):
+            if p.stem in loaded:
+                raise ValueError(f'Duplicate dist output stem: {p.stem}')
+            loaded[p.stem] = p.read_text(encoding='utf-8-sig')
+    return loaded
 
 
 def main() -> None:

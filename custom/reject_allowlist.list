@@ -1,0 +1,46 @@
+# Reject 误杀保护白名单（构建 Reject.domainset 时按后缀/精确匹配剔除）
+# Grindr / Disney+ / Netflix 隐私同意组件
+DOMAIN-SUFFIX,onetrust.com
+DOMAIN-SUFFIX,onetrust.io
+DOMAIN-SUFFIX,cookielaw.org
+
+# Grindr 主业务
+DOMAIN-SUFFIX,grindr.com
+
+# Google / YouTube / Microsoft / Disney+ / AI 核心业务
+DOMAIN-SUFFIX,gvt2.com
+DOMAIN-SUFFIX,msedge.net
+DOMAIN-SUFFIX,bn5x.net
+DOMAIN-SUFFIX,s2.youtube.com
+DOMAIN-SUFFIX,s-cdn.anthropic.com
+DOMAIN-SUFFIX,statsig.anthropic.com
+DOMAIN-SUFFIX,events.statsigapi.net
+DOMAIN-SUFFIX,featuregates.org
+
+# 运营商一键登录与国内常用静态资源
+DOMAIN-SUFFIX,id6.me
+DOMAIN-SUFFIX,baidustatic.com
+
+# 飞书客户端与常用内容/软件站
+DOMAIN-SUFFIX,feishu.cn
+DOMAIN-SUFFIX,larksuite.com
+DOMAIN-SUFFIX,substack.com
+DOMAIN-SUFFIX,fosshub.com
+
+# 加密交易所与比特币基础设施（防 reject_extra 误杀）
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,kucoin.com
+DOMAIN-SUFFIX,binance.us
+DOMAIN-SUFFIX,bitcoin.org
+DOMAIN-SUFFIX,bitcoincore.org
+
+# 游戏与 PT Tracker 保护
+DOMAIN-SUFFIX,supercell.net
+DOMAIN-SUFFIX,zynga.com
+DOMAIN-SUFFIX,zyngaplayersupport.com
+DOMAIN-SUFFIX,leet-tracker.moe
+DOMAIN-SUFFIX,abiir.top
+DOMAIN-SUFFIX,bittor.pw
+DOMAIN-SUFFIX,corpscorp.online
+DOMAIN-SUFFIX,startwork.cv

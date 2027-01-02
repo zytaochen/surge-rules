@@ -1,6 +1,19 @@
 {
   "outputs": [
     {
+      "name": "Reject",
+      "format": "domainset",
+      "description": "广告与追踪拦截（Grindr 专项 + skk.moe reject & reject_extra，按白名单剔除误杀项）",
+      "exclude_paths": [
+        "custom/reject_allowlist.list"
+      ],
+      "sources": [
+        { "path": "custom/grindr_ads.list" },
+        { "url": "https://ruleset.skk.moe/List/domainset/reject.conf", "format": "domainset" },
+        { "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf", "format": "domainset" }
+      ]
+    },
+    {
       "name": "TWMedia",
       "description": "台湾流媒体 + HBO Max（skk.moe stream_tw + HBO Max + Bahamut + CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX）",
       "sources": [
