@@ -1,5 +1,5 @@
 # RejectDrop - 高频重连遥测与事件上报静默丢包（Grindr 实测高频上报 + skk.moe reject-drop）
-# Rules: 38 (deduplicated/pruned: 0)
+# Rules: 39 (deduplicated/pruned: 0)
 # Sources:
 #   - custom/reject_drop_extra.list
 #   - https://ruleset.skk.moe/List/non_ip/reject-drop.conf
@@ -12,6 +12,7 @@ DOMAIN,logs.ads.vungle.com
 DOMAIN,analytics-ios-tcp.mtgglobals.com
 DOMAIN,ingest.sk-diagnostics.com
 DOMAIN-SUFFIX,app-analytics-services.com
+DOMAIN,etl.tindersparks.com
 DOMAIN-SUFFIX,null
 DOMAIN-SUFFIX,jpush.cn
 DOMAIN-SUFFIX,jpush.io

@@ -4,7 +4,7 @@
 
 ## 目录结构
 
-- `custom/`：自维护规则（Grindr 广告专项、高频上报 DROP 专项与 Reject 误杀白名单、Apple Intelligence PCC / OHTTP、Antigravity / Google 补充、台湾流媒体补充、国内/美国业务补充）
+- `custom/`：自维护规则（Grindr / Hornet / Jack'd / Tinder 广告专项、高频上报 DROP 专项与 Reject 误杀白名单、Apple Intelligence PCC / OHTTP、Antigravity / Google 补充、台湾流媒体补充、国内/美国业务补充）
 - `sources.json`：各输出规则集的上游来源、发布位置（`git` / `release`）与去重排除清单
 - `scripts/build.py`：纯 Python 标准库构建脚本，拉取上游规则、统一格式化、去重并裁剪被父级 `DOMAIN-SUFFIX` 覆盖的冗余项
 - `dist/`：轻量 `RULE-SET` 构建产物（由 GitHub Actions 每天凌晨自动同步更新）
@@ -15,7 +15,7 @@
 | 文件 | 用途 | 对应策略组 |
 | --- | --- | --- |
 | `dist/RejectDrop.list` | 高频重连广告遥测/事件上报静默丢包（Grindr 实测高频上报 + skk.moe `reject-drop`） | REJECT-DROP |
-| Release `latest/Reject.domainset` | 全量广告与追踪拦截（Grindr 专项 + skk.moe `reject` & `reject_extra`，按白名单剔除误杀项；原生 `DOMAIN-SET`） | REJECT-TINYGIF |
+| Release `latest/Reject.domainset` | 全量广告与追踪拦截（Grindr / Hornet / Jack'd / Tinder 专项 + skk.moe `reject` & `reject_extra`，按白名单剔除误杀项；原生 `DOMAIN-SET`） | REJECT-TINYGIF |
 | `dist/RejectExtra.list` | 非域名广告规则与 HTTPDNS IP 防绕过（skk.moe `non_ip/reject` + `ip/reject`） | REJECT |
 | `dist/TWMedia.list` | 台湾流媒体（CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX） | 🇹🇼 台湾节点 |
 | `dist/HKMedia.list` | 香港流媒体（HBO / NowE / TVB / myTVSUPER 等） | 🇭🇰 香港节点 |

@@ -6,3 +6,5 @@ DOMAIN,logs.ads.vungle.com
 DOMAIN,analytics-ios-tcp.mtgglobals.com
 DOMAIN,ingest.sk-diagnostics.com
 DOMAIN-SUFFIX,app-analytics-services.com
+# Tinder 遥测上报
+DOMAIN,etl.tindersparks.com

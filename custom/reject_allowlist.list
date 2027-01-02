@@ -4,8 +4,22 @@ DOMAIN-SUFFIX,onetrust.com
 DOMAIN-SUFFIX,onetrust.io
 DOMAIN-SUFFIX,cookielaw.org
 
-# Grindr 主业务
+# Grindr / Hornet / Jack'd / Tinder 主业务保护
 DOMAIN-SUFFIX,grindr.com
+DOMAIN-SUFFIX,grindr.mobi
+DOMAIN-SUFFIX,hornet.com
+DOMAIN-SUFFIX,gethornet.com
+DOMAIN-SUFFIX,hornetapp.com
+DOMAIN-SUFFIX,jackd.com
+DOMAIN-SUFFIX,jackdapp.com
+DOMAIN-SUFFIX,perrystreet.com
+DOMAIN-SUFFIX,perrystreetsoftware.com
+DOMAIN-SUFFIX,scruff.com
+DOMAIN-SUFFIX,tinder.com
+DOMAIN,gotinder.com
+DOMAIN,api.gotinder.com
+DOMAIN,images-ssl.gotinder.com
+DOMAIN,content.gotinder.com
 
 # Google / YouTube / Microsoft / Disney+ / AI 核心业务
 DOMAIN-SUFFIX,gvt2.com

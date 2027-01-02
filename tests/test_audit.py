@@ -87,7 +87,9 @@ class Audit(unittest.TestCase):
             self.assertEqual(index.first(case['host'])[0],case['expected'],case['host'])
         for host in ['example.lovable.app','notv0.dev','example.onetrust.com','other.us-west-2.amazonaws.com']:
             self.assertNotIn(index.first(host)[0],['AI','Netflix'])
-        for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn', 'juejin.cn', 'www.juejin.cn']:
+        for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn', 'juejin.cn', 'www.juejin.cn',
+                     'hornet.com', 'api.hornet.com', 'gethornet.com', 'jackd.com', 'api.jackd.com', 'perrystreet.com',
+                     'gotinder.com', 'api.gotinder.com', 'images-ssl.gotinder.com', 'grindr.mobi']:
             self.assertNotIn(index.first(host)[0], ('RejectDrop', 'Reject', 'RejectExtra'), host)
 
     def test_domainset_build_allowlist_and_validation(self):
