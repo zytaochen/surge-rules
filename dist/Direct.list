@@ -1,5 +1,5 @@
 # Direct - 国内常用业务、CDN、PT、测速与通用直连（skk.moe + QuixoticHeart + 自定义）
-# Rules: 7162 (deduplicated/pruned: 316)
+# Rules: 7163 (deduplicated/pruned: 316)
 # Sources:
 #   - custom/domestic_extra.list
 #   - https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/douyin.list
@@ -71,6 +71,7 @@ DOMAIN-SUFFIX,diandianlife.top
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,douban.fm
 DOMAIN-SUFFIX,doubanio.com
+DOMAIN-SUFFIX,hstong.com
 DOMAIN-SUFFIX,krcom.cn
 DOMAIN-SUFFIX,laiyagushi.com
 DOMAIN-SUFFIX,nga.cn
