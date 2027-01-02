@@ -31,9 +31,30 @@ DOMAIN-SUFFIX,statsig.anthropic.com
 DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
 
-# 运营商一键登录与国内常用静态资源
+# 运营商一键登录与国内常用 App 核心服务防误杀
 DOMAIN-SUFFIX,id6.me
 DOMAIN-SUFFIX,baidustatic.com
+# 大众点评 / 美团核心网关、定位、风控验签与内部调度
+DOMAIN-SUFFIX,d.meituan.net
+DOMAIN-SUFFIX,appsec-mobile.meituan.com
+DOMAIN-SUFFIX,httpdns.meituan.com
+DOMAIN-SUFFIX,httpdnsvip.meituan.com
+DOMAIN-SUFFIX,httpdnsmultiapi.meituan.com
+DOMAIN-SUFFIX,httpdnsmultiapivip.meituan.com
+DOMAIN-SUFFIX,catfront.dianping.com
+DOMAIN-SUFFIX,dpmtpush.dianping.com
+# 淘宝 / 支付宝 / 高德 / 京东客服 / 滴滴支付风控防误杀
+DOMAIN-SUFFIX,amdc.alipay.com
+DOMAIN-SUFFIX,amdc-sibling.alipay.com.cn
+DOMAIN-SUFFIX,amdc-thirdparty.alipay.com
+DOMAIN-SUFFIX,amdc.m.taobao.com
+DOMAIN-SUFFIX,amdcopen.m.taobao.com
+DOMAIN-SUFFIX,acs4baichuan.m.taobao.com
+DOMAIN-SUFFIX,hybrid.miniapp.taobao.com
+DOMAIN-SUFFIX,apsrgeo.amap.com
+DOMAIN-SUFFIX,chat1.jd.com
+DOMAIN-SUFFIX,im-x.jd.com
+DOMAIN-SUFFIX,payrisk-tmx.didiglobal.com
 
 # 飞书客户端与常用内容/软件站
 DOMAIN-SUFFIX,feishu.cn

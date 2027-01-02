@@ -89,7 +89,9 @@ class Audit(unittest.TestCase):
             self.assertNotIn(index.first(host)[0],['AI','Netflix'])
         for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn', 'juejin.cn', 'www.juejin.cn',
                      'hornet.com', 'api.hornet.com', 'gethornet.com', 'jackd.com', 'api.jackd.com', 'perrystreet.com',
-                     'gotinder.com', 'api.gotinder.com', 'images-ssl.gotinder.com', 'grindr.mobi']:
+                     'gotinder.com', 'api.gotinder.com', 'images-ssl.gotinder.com', 'grindr.mobi',
+                     'p6.d.meituan.net', 'appsec-mobile.meituan.com', 'httpdns.meituan.com', 'catfront.dianping.com',
+                     'amdc.alipay.com', 'chat1.jd.com']:
             self.assertNotIn(index.first(host)[0], ('RejectDrop', 'Reject', 'RejectExtra'), host)
 
     def test_domainset_build_allowlist_and_validation(self):

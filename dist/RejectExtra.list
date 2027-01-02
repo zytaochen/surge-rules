@@ -1,5 +1,5 @@
 # RejectExtra - 非域名广告规则与 HTTPDNS IP 防绕过（skk.moe non_ip/reject + ip/reject）
-# Rules: 1151 (deduplicated/pruned: 0)
+# Rules: 1147 (deduplicated/pruned: 0)
 # Sources:
 #   - https://ruleset.skk.moe/List/non_ip/reject.conf
 #   - https://ruleset.skk.moe/List/ip/reject.conf
@@ -108,7 +108,6 @@ DOMAIN,udns.weixin.qq.com
 DOMAIN,aedns.weixin.qq.com
 DOMAIN,api-js.mixpanel.com
 DOMAIN,httpdns.bcelive.com
-DOMAIN,httpdns.meituan.com
 DOMAIN-SUFFIX,brightinitiative.com
 DOMAIN,dns.weixin.qq.com.cn
 DOMAIN-SUFFIX,httpdns.aliyuncs.com
@@ -126,7 +125,6 @@ DOMAIN,httpdns.yunxindns.com
 DOMAIN-SUFFIX,scorecardresearch.com
 DOMAIN-SUFFIX,telemetry.mozilla.org
 DOMAIN,httpdns.kwd.inkuai.com
-DOMAIN,httpdnsvip.meituan.com
 DOMAIN,resolver.mi.xiaomi.com
 DOMAIN,httpdns-sc.aliyuncs.com
 DOMAIN,httpdns.calorietech.com
@@ -142,13 +140,11 @@ DOMAIN,httpdns.volcengineapi.com
 DOMAIN,httpdns.danuoyi.tbcache.com
 DOMAIN,httpdns.push.heytapmobi.com
 DOMAIN,httpdns.push.oppomobile.com
-DOMAIN,httpdnsmultiapi.meituan.com
 DOMAIN,serveraddr.service.kugou.com
 DOMAIN,httpdns-push.heytapmobile.com
 DOMAIN,httpdns.ocloud.heytapmobi.com
 DOMAIN,httpdns.ocloud.oppomobile.com
 DOMAIN,httpdns.platform.dbankcloud.cn
-DOMAIN,httpdnsmultiapivip.meituan.com
 DOMAIN-SUFFIX,telemetry-coverage.mozilla.org
 DOMAIN,httpdns-ocloud.heytapmobile.com
 DOMAIN,httpdns.platform.dbankcloud.com
