@@ -34,15 +34,18 @@ DOMAIN-SUFFIX,featuregates.org
 # 运营商一键登录与国内常用 App 核心服务防误杀
 DOMAIN-SUFFIX,id6.me
 DOMAIN-SUFFIX,baidustatic.com
-# 大众点评 / 美团核心网关、定位、风控验签与内部调度
-DOMAIN-SUFFIX,d.meituan.net
-DOMAIN-SUFFIX,appsec-mobile.meituan.com
-DOMAIN-SUFFIX,httpdns.meituan.com
-DOMAIN-SUFFIX,httpdnsvip.meituan.com
-DOMAIN-SUFFIX,httpdnsmultiapi.meituan.com
-DOMAIN-SUFFIX,httpdnsmultiapivip.meituan.com
-DOMAIN-SUFFIX,catfront.dianping.com
-DOMAIN-SUFFIX,dpmtpush.dianping.com
+# 大众点评 / 美团全系业务、风控与接入 IP 防误杀
+DOMAIN-SUFFIX,dianping.com
+DOMAIN-SUFFIX,dpfile.com
+DOMAIN-SUFFIX,meituan.com
+DOMAIN-SUFFIX,meituan.net
+DOMAIN-SUFFIX,sankuai.com
+DOMAIN-KEYWORD,-fin.meituan.com
+IP-CIDR,103.37.152.97/32,no-resolve
+IP-CIDR,103.37.155.60/32,no-resolve
+# 国内常见设备风控与地图组件防误杀
+DOMAIN-SUFFIX,fengkongcloud.com
+DOMAIN-SUFFIX,cc.map.qq.com
 # 淘宝 / 支付宝 / 高德 / 京东客服 / 滴滴支付风控防误杀
 DOMAIN-SUFFIX,amdc.alipay.com
 DOMAIN-SUFFIX,amdc-sibling.alipay.com.cn
