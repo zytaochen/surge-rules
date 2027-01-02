@@ -40,6 +40,7 @@ class Index:
         self.exact = defaultdict(list)
         self.suffix = defaultdict(list)
         self.patterns = []
+        self.patterns_by_pos = defaultdict(list)
         for i, name in enumerate(order):
             for j, rule in enumerate(parsed[name]):
                 kind, _, value = rule.partition(',')
@@ -50,18 +51,31 @@ class Index:
                 elif kind == 'DOMAIN-SUFFIX':
                     self.suffix[value].append(entry)
                 elif kind == 'DOMAIN-KEYWORD':
-                    self.patterns.append((value, None, entry))
+                    item = (value, None, entry)
+                    self.patterns.append(item)
+                    self.patterns_by_pos[i].append(item)
                 elif kind == 'DOMAIN-WILDCARD':
-                    self.patterns.append((None, re.compile(fnmatch.translate(value)), entry))
+                    item = (None, re.compile(fnmatch.translate(value)), entry)
+                    self.patterns.append(item)
+                    self.patterns_by_pos[i].append(item)
 
-    def first(self, host):
+    def first(self, host, max_pos=None):
         host = host.lower().rstrip('.')
-        matches = list(self.exact.get(host, ()))
-        key = host
-        while key:
-            matches.extend(self.suffix.get(key, ()))
-            key = key.partition('.')[2]
-        for word, pattern, entry in self.patterns:
+        if max_pos is None:
+            matches = list(self.exact.get(host, ()))
+            key = host
+            while key:
+                matches.extend(self.suffix.get(key, ()))
+                key = key.partition('.')[2]
+            pattern_iter = self.patterns
+        else:
+            matches = [e for e in self.exact.get(host, ()) if e[0] < max_pos]
+            key = host
+            while key:
+                matches.extend(e for e in self.suffix.get(key, ()) if e[0] < max_pos)
+                key = key.partition('.')[2]
+            pattern_iter = (item for pos in range(max_pos) for item in self.patterns_by_pos.get(pos, ()))
+        for word, pattern, entry in pattern_iter:
             if (word is not None and word in host) or (pattern and pattern.fullmatch(host)):
                 matches.append(entry)
         return min(matches)[2:] if matches else (None, None)
@@ -82,7 +96,7 @@ def overlaps(parsed, order):
                 continue
             hosts = [value] if kind == 'DOMAIN' else [value, 'probe.' + value]
             for host in hosts:
-                winner, via = index.first(host)
+                winner, via = index.first(host, max_pos=pos)
                 if winner and winner != name and via != rule:
                     yield (name, rule, winner, via, host)
 
@@ -169,12 +183,18 @@ def main():
     from validate_rules import load_dist
     parser = argparse.ArgumentParser()
     parser.add_argument('--dist', type=Path, default=ROOT/'dist')
+    parser.add_argument('--release-dir', type=Path)
     parser.add_argument('--previous', type=Path)
+    parser.add_argument('--previous-release-dir', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     contract = json.loads((ROOT/'quality.json').read_text())
-    report = write_report(load_dist(args.dist), load_dist(args.previous) if args.previous else None,
-                          contract, args.out)
+    report = write_report(
+        load_dist(args.dist, args.release_dir),
+        load_dist(args.previous, args.previous_release_dir) if args.previous else None,
+        contract,
+        args.out,
+    )
     if report['routing_violations'] or any(not r['reviewed'] for r in report['shared_infrastructure']):
         raise SystemExit('Routing or shared-service regression, see audit report')
 

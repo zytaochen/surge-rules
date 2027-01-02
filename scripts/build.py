@@ -311,10 +311,14 @@ def main() -> int:
     staged: dict[Path, str] = {}
     summary: list[tuple[str, int, int]] = []
 
+    release_dir = ROOT / "release-assets"
     for item in outputs:
         name = item["name"]
         desc = item.get("description", "")
         out_fmt = item.get("format", "ruleset")
+        publish = item.get("publish", "git")
+        if publish not in {"git", "release"}:
+            raise ValueError(f"Unsupported publish target for {name}: {publish}")
         raw_rules: list[str] = []
         source_labels: list[str] = []
         for src in item["sources"]:
@@ -336,13 +340,14 @@ def main() -> int:
         if not final_rules:
             raise RuntimeError(f"Output {name} ended up empty")
 
+        target_dir = release_dir if publish == "release" else DIST_DIR
         if out_fmt == "domainset":
             body_lines = format_domainset(final_rules)
-            out_path = DIST_DIR / f"{name}.domainset"
+            out_path = target_dir / f"{name}.domainset"
             format_header = ["# Format: domainset"]
         elif out_fmt == "ruleset":
             body_lines = final_rules
-            out_path = DIST_DIR / f"{name}.list"
+            out_path = target_dir / f"{name}.list"
             format_header = []
         else:
             raise ValueError(f"Unsupported output format for {name}: {out_fmt}")
@@ -358,25 +363,33 @@ def main() -> int:
         ]
         content = "\n".join(header_lines + body_lines) + "\n"
         staged[out_path] = content
-        summary.append((out_path.name, len(body_lines), removed))
+        summary.append((f"{target_dir.name}/{out_path.name}", len(body_lines), removed))
 
     # Gate the complete candidate before touching the last published files.
     if [item["name"] for item in outputs] != contract["routing_order"]:
         raise RuntimeError("sources.json order differs from reviewed quality.json")
     candidate = {path.stem: content for path, content in staged.items()}
-    previous = load_dist(DIST_DIR)
+    prev_release = Path(os.environ["PREVIOUS_RELEASE_DIR"]) if os.getenv("PREVIOUS_RELEASE_DIR") else release_dir
+    previous = load_dist(DIST_DIR, prev_release if prev_release.is_dir() else None)
     if os.getenv("CANDIDATE_AUDIT"):
         from audit_rules import write_report
         write_report(candidate, previous or None, contract, Path(os.environ["CANDIDATE_AUDIT"]))
     validate(candidate, contract, previous)
 
-    # Only write to dist/ once ALL upstream fetches and validations succeed
+    # Only write to disk once ALL upstream fetches and validations succeed
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    expected_files = set(staged.keys())
+    expected_git = {p for p in staged if p.parent == DIST_DIR}
+    expected_release = {p for p in staged if p.parent == release_dir}
+    if expected_release:
+        release_dir.mkdir(parents=True, exist_ok=True)
     for pattern in ("*.list", "*.domainset"):
         for old_file in DIST_DIR.glob(pattern):
-            if old_file not in expected_files:
+            if old_file not in expected_git:
                 old_file.unlink()
+        if release_dir.is_dir():
+            for old_file in release_dir.glob(pattern):
+                if old_file not in expected_release:
+                    old_file.unlink()
 
     for path, content in staged.items():
         path.write_text(content, encoding="utf-8")

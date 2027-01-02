@@ -87,8 +87,8 @@ class Audit(unittest.TestCase):
             self.assertEqual(index.first(case['host'])[0],case['expected'],case['host'])
         for host in ['example.lovable.app','notv0.dev','example.onetrust.com','other.us-west-2.amazonaws.com']:
             self.assertNotIn(index.first(host)[0],['AI','Netflix'])
-        for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn']:
-            self.assertNotEqual(index.first(host)[0], 'Reject', host)
+        for host in ['mobile-data.onetrust.io', 'okx.com', 'msedge.net', 'ttnet-dig.feishu.cn', 'feishu.cn', 'juejin.cn', 'www.juejin.cn']:
+            self.assertNotIn(index.first(host)[0], ('RejectDrop', 'Reject', 'RejectExtra'), host)
 
     def test_domainset_build_allowlist_and_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,6 +99,7 @@ class Audit(unittest.TestCase):
             manifest = {'outputs': [{
                 'name': 'Reject',
                 'format': 'domainset',
+                'publish': 'release',
                 'exclude_paths': ['custom/allow.list'],
                 'sources': [
                     {'path': 'custom/ads.list'},
@@ -107,6 +108,7 @@ class Audit(unittest.TestCase):
             }]}
             contract = {
                 'domainset_outputs': ['Reject'],
+                'release_outputs': ['Reject'],
                 'routing_order': ['Reject'],
                 'minimum_counts': {'Reject': 2},
                 'min_previous_ratio': 0.8,
@@ -120,8 +122,9 @@ class Audit(unittest.TestCase):
             with patch.multiple(build, ROOT=p, MANIFEST_PATH=p/'sources.json', DIST_DIR=p/'dist'), \
                  patch.object(build, 'prefetch_all_urls', return_value=cache):
                 build.main()
-            out_file = p/'dist/Reject.domainset'
+            out_file = p/'release-assets/Reject.domainset'
             self.assertTrue(out_file.is_file())
+            self.assertFalse((p/'dist/Reject.domainset').exists())
             text = out_file.read_text()
             self.assertIn('# Format: domainset', text)
             self.assertNotIn('onetrust', text)

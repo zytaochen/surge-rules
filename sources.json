@@ -1,9 +1,21 @@
 {
   "outputs": [
     {
+      "name": "RejectDrop",
+      "description": "高频重连遥测与事件上报静默丢包（Grindr 实测高频上报 + skk.moe reject-drop）",
+      "exclude_paths": [
+        "custom/reject_allowlist.list"
+      ],
+      "sources": [
+        { "path": "custom/reject_drop_extra.list" },
+        { "url": "https://ruleset.skk.moe/List/non_ip/reject-drop.conf" }
+      ]
+    },
+    {
       "name": "Reject",
       "format": "domainset",
-      "description": "广告与追踪拦截（Grindr 专项 + skk.moe reject & reject_extra，按白名单剔除误杀项）",
+      "publish": "release",
+      "description": "全量广告与追踪拦截（Grindr 专项 + skk.moe reject & reject_extra，按白名单剔除误杀项，经 GitHub Release latest 发布）",
       "exclude_paths": [
         "custom/reject_allowlist.list"
       ],
@@ -11,6 +23,17 @@
         { "path": "custom/grindr_ads.list" },
         { "url": "https://ruleset.skk.moe/List/domainset/reject.conf", "format": "domainset" },
         { "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf", "format": "domainset" }
+      ]
+    },
+    {
+      "name": "RejectExtra",
+      "description": "非域名广告规则与 HTTPDNS IP 防绕过（skk.moe non_ip/reject + ip/reject）",
+      "exclude_paths": [
+        "custom/reject_allowlist.list"
+      ],
+      "sources": [
+        { "url": "https://ruleset.skk.moe/List/non_ip/reject.conf" },
+        { "url": "https://ruleset.skk.moe/List/ip/reject.conf" }
       ]
     },
     {

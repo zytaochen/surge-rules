@@ -26,6 +26,8 @@ DOMAIN-SUFFIX,feishu.cn
 DOMAIN-SUFFIX,larksuite.com
 DOMAIN-SUFFIX,substack.com
 DOMAIN-SUFFIX,fosshub.com
+DOMAIN-SUFFIX,juejin.cn
+DOMAIN-SUFFIX,juejin.im
 
 # 加密交易所与比特币基础设施（防 reject_extra 误杀）
 DOMAIN-SUFFIX,okx.com

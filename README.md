@@ -4,16 +4,19 @@
 
 ## 目录结构
 
-- `custom/`：自维护规则（Grindr 广告拦截专项与 Reject 误杀白名单、Apple Intelligence PCC / OHTTP、Antigravity / Google 补充、台湾流媒体补充、国内/美国业务补充）
-- `sources.json`：各输出规则集的上游来源与去重排除清单
+- `custom/`：自维护规则（Grindr 广告专项、高频上报 DROP 专项与 Reject 误杀白名单、Apple Intelligence PCC / OHTTP、Antigravity / Google 补充、台湾流媒体补充、国内/美国业务补充）
+- `sources.json`：各输出规则集的上游来源、发布位置（`git` / `release`）与去重排除清单
 - `scripts/build.py`：纯 Python 标准库构建脚本，拉取上游规则、统一格式化、去重并裁剪被父级 `DOMAIN-SUFFIX` 覆盖的冗余项
-- `dist/`：构建产物（由 GitHub Actions 每天凌晨自动同步更新）
+- `dist/`：轻量 `RULE-SET` 构建产物（由 GitHub Actions 每天凌晨自动同步更新）
+- GitHub Release `latest`：大体积 `DOMAIN-SET` 产物（`Reject.domainset`，不进入 Git 历史）
 
 ## 产物清单
 
 | 文件 | 用途 | 对应策略组 |
 | --- | --- | --- |
-| `dist/Reject.domainset` | 广告与追踪拦截（Grindr 专项 + skk.moe `reject` & `reject_extra`，按白名单剔除误杀项；原生 `DOMAIN-SET`） | REJECT |
+| `dist/RejectDrop.list` | 高频重连广告遥测/事件上报静默丢包（Grindr 实测高频上报 + skk.moe `reject-drop`） | REJECT-DROP |
+| Release `latest/Reject.domainset` | 全量广告与追踪拦截（Grindr 专项 + skk.moe `reject` & `reject_extra`，按白名单剔除误杀项；原生 `DOMAIN-SET`） | REJECT-TINYGIF |
+| `dist/RejectExtra.list` | 非域名广告规则与 HTTPDNS IP 防绕过（skk.moe `non_ip/reject` + `ip/reject`） | REJECT |
 | `dist/TWMedia.list` | 台湾流媒体（CATCHPLAY+ / LineTV / friDay / KKTV / KKBOX） | 🇹🇼 台湾节点 |
 | `dist/HKMedia.list` | 香港流媒体（HBO / NowE / TVB / myTVSUPER 等） | 🇭🇰 香港节点 |
 | `dist/YouTube.list` | YouTube | YouTube |
@@ -41,7 +44,7 @@ python3 scripts/build.py
 
 保留现有上游聚合、精确去重和父域覆盖裁剪逻辑。`quality.json` 负责在去重后检查：
 
-- 17 个规则集（含 1 个 `DOMAIN-SET` 广告拦截集与 16 个 `RULE-SET`）必须完整；每个集合有固定数量下限。
+- 19 个规则集（含 1 个 Release `DOMAIN-SET` 广告拦截集与 18 个 `RULE-SET`）必须完整；每个集合有固定数量下限。
 - 相比上一次发布，数量减少超过 20% 或增加超过 50% 时停止发布，等待人工审查。
 - 按规则集顺序检查关键域名和 17 个国内游戏域名的根域及示例子域。Apple TV 视频主机 `vod-ap-aoc.tv.apple.com` 仅按完整域名直连。Games 在去重前排除 `domestic_games` 中的根域和子域，保留其他游戏平台。11 个根域应归 Direct，6 个应归 ChinaMedia。归属有误或 Games 中残留受保护的明确域名时停止发布。
 - 定时构建下载上游时，超时、临时 DNS 或网络故障、HTTP 408、429、500、502、503、504 最多尝试 5 次，间隔 2、5、15、30 秒。其他构建最多尝试 3 次。遇到数字形式的 Retry-After 会按较长间隔等待，超过 60 秒或格式不支持时停止。空响应、证书错误、规则校验失败不重试。

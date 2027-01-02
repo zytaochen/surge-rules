@@ -30,3 +30,15 @@ DOMAIN-SUFFIX,adcolony.com
 DOMAIN-SUFFIX,tapjoy.com
 DOMAIN-SUFFIX,doubleverify.com
 DOMAIN-SUFFIX,adsafeprotected.com
+# Mac mini 实机抓包补齐的 Grindr 广告与静态素材域
+DOMAIN-SUFFIX,i18n-pglstatp.com
+DOMAIN-SUFFIX,pglstatp.com
+DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,pangle-b.io
+DOMAIN-SUFFIX,tiktokpangle.us
+DOMAIN-SUFFIX,mtgglobals.com
+DOMAIN-SUFFIX,mintegral.net
+DOMAIN-SUFFIX,vervegroupinc.net
+DOMAIN-SUFFIX,sk-diagnostics.com
+DOMAIN-SUFFIX,app-ads-services.com
+DOMAIN-SUFFIX,app-analytics-services.com

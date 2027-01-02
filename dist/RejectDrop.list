@@ -1,0 +1,45 @@
+# RejectDrop - 高频重连遥测与事件上报静默丢包（Grindr 实测高频上报 + skk.moe reject-drop）
+# Rules: 38 (deduplicated/pruned: 0)
+# Sources:
+#   - custom/reject_drop_extra.list
+#   - https://ruleset.skk.moe/List/non_ip/reject-drop.conf
+#   - exclude: custom/reject_allowlist.list
+
+DOMAIN,prod-mediate-events.applovin.com
+DOMAIN,sts.applovin.com
+DOMAIN,rt.applovin.com
+DOMAIN,logs.ads.vungle.com
+DOMAIN,analytics-ios-tcp.mtgglobals.com
+DOMAIN,ingest.sk-diagnostics.com
+DOMAIN-SUFFIX,app-analytics-services.com
+DOMAIN-SUFFIX,null
+DOMAIN-SUFFIX,jpush.cn
+DOMAIN-SUFFIX,jpush.io
+DOMAIN-SUFFIX,getui.com
+DOMAIN-SUFFIX,getui.net
+DOMAIN-SUFFIX,undefined
+DOMAIN-SUFFIX,gepush.com
+DOMAIN-SUFFIX,slackb.com
+DOMAIN-SUFFIX,trace.qq.com
+DOMAIN-SUFFIX,beacon.qq.com
+DOMAIN,api.segment.io
+DOMAIN-SUFFIX,geo2.adobe.com
+DOMAIN,aepxlg.adobe.com
+DOMAIN,data.bilibili.com
+DOMAIN-SUFFIX,easytomessage.com
+DOMAIN-SUFFIX,femetrics.qagr.io
+DOMAIN,stats.grafana.org
+DOMAIN-SUFFIX,tracking.miui.com
+DOMAIN-SUFFIX,data.grammarly.com
+DOMAIN-SUFFIX,data.microsoft.com
+DOMAIN-SUFFIX,gnar.grammarly.com
+DOMAIN,stat.youpin.mi.com
+DOMAIN,dataflow.biliapi.com
+DOMAIN,nom.telemetrydeck.com
+DOMAIN-SUFFIX,telemetry.mozilla.org
+DOMAIN-SUFFIX,femetrics.grammarly.io
+DOMAIN-SUFFIX,tracking.intl.miui.com
+DOMAIN-SUFFIX,f-log-assistant.grammarly.io
+DOMAIN-SUFFIX,f-log-extension.grammarly.io
+DOMAIN-SUFFIX,in.applicationinsights.azure.com
+DOMAIN-WILDCARD,f-log*.grammarly.io

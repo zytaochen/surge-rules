@@ -105,23 +105,37 @@ def validate(contents: dict[str, str], contract: dict, previous: dict[str, str] 
     return {'counts': counts, 'domain_cases_passed': checked}
 
 
-def load_dist(path: Path) -> dict[str, str]:
+def load_dist(path: Path, release_dir: Path | None = None) -> dict[str, str]:
     loaded: dict[str, str] = {}
-    for pattern in ('*.list', '*.domainset'):
-        for p in sorted(path.glob(pattern)):
-            if p.stem in loaded:
-                raise ValueError(f'Duplicate dist output stem: {p.stem}')
-            loaded[p.stem] = p.read_text(encoding='utf-8-sig')
+    dirs = [path]
+    if release_dir is not None:
+        if release_dir.is_dir() and release_dir.resolve() != path.resolve():
+            dirs.append(release_dir)
+    elif path.resolve() == (ROOT / 'dist').resolve():
+        default_release = ROOT / 'release-assets'
+        if default_release.is_dir():
+            dirs.append(default_release)
+    for directory in dirs:
+        for pattern in ('*.list', '*.domainset'):
+            for p in sorted(directory.glob(pattern)):
+                if p.stem in loaded:
+                    raise ValueError(f'Duplicate dist output stem: {p.stem}')
+                loaded[p.stem] = p.read_text(encoding='utf-8-sig')
     return loaded
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dist', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--release-dir', type=Path)
     parser.add_argument('--previous', type=Path)
+    parser.add_argument('--previous-release-dir', type=Path)
     args = parser.parse_args()
-    result = validate(load_dist(args.dist), json.loads((ROOT / 'quality.json').read_text()),
-                      load_dist(args.previous) if args.previous else None)
+    result = validate(
+        load_dist(args.dist, args.release_dir),
+        json.loads((ROOT / 'quality.json').read_text()),
+        load_dist(args.previous, args.previous_release_dir) if args.previous else None,
+    )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

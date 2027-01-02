@@ -1,0 +1,8 @@
+# 实机抓包确认的高频重连广告事件/遥测上报域（走 REJECT-DROP 静默降耗）
+DOMAIN,prod-mediate-events.applovin.com
+DOMAIN,sts.applovin.com
+DOMAIN,rt.applovin.com
+DOMAIN,logs.ads.vungle.com
+DOMAIN,analytics-ios-tcp.mtgglobals.com
+DOMAIN,ingest.sk-diagnostics.com
+DOMAIN-SUFFIX,app-analytics-services.com
